@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio · Octubre — TUMO Chacarita</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="preload" href="fonts/Maax-Black.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Maax";src:url(fonts/Maax-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Maax";src:url(fonts/Maax-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Maax";src:url(fonts/Maax-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Maax";src:url(fonts/Maax-Black.woff2) format("woff2");font-weight:900;font-style:normal;font-display:swap}
 :root{
   --bg:#f2f2f2;--ink:#111;--muted:#5d6b5f;--green:#5EB656;--green-2:#2C4C29;--line:#e3e8e2;
-  --f-display:"Archivo",system-ui,sans-serif;--f-body:"Archivo",system-ui,sans-serif;
+  --f-display:"Maax",system-ui,sans-serif;--f-body:"Maax",system-ui,sans-serif;
   --gut:max(16px,4vw);--max:1280px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,7 +28,7 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:30px;width:auto;filter:invert(1)}
 .brand i{width:1px;height:30px;background:#cfcfcf}
-.brand b{display:block;font-weight:800;font-size:17px;line-height:1.1;font-stretch:110%}
+.brand b{display:block;font-weight:800;font-size:17px;line-height:1.1;}
 .brand small{display:block;font-size:12px;color:var(--muted)}
 .tb-right{display:flex;align-items:center;gap:10px}
 .dot{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #e2e2e2;display:grid;place-items:center}
@@ -37,11 +39,11 @@ a{color:inherit;text-decoration:none}
 /* portada */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(30px,4vw,56px)}
 .badge{display:inline-block;font-weight:700;font-size:14px;color:var(--green-2);background:#e4f3e1;border:1px solid #c9e6c4;padding:6px 16px;border-radius:999px}
-.hero h1{font-weight:900;font-stretch:112%;font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.035em;margin:22px 0 10px}
+.hero h1{font-weight:900;font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.035em;margin:22px 0 10px}
 .hero h1 em{font-style:normal;position:relative;white-space:nowrap}
 .hero h1 em svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.22em;overflow:visible}
 .sticker{display:inline-flex;flex-direction:column;align-items:center;margin:24px 0 22px 4px;transform:rotate(-3deg)}
-.sticker b{background:var(--green-2);color:#fff;font-weight:800;font-stretch:110%;letter-spacing:.04em;text-transform:uppercase;padding:6px 18px;border-radius:12px;font-size:clamp(15px,1.5vw,20px)}
+.sticker b{background:var(--green-2);color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 18px;border-radius:12px;font-size:clamp(15px,1.5vw,20px)}
 .sticker span{margin-top:-4px;font-weight:800;font-size:clamp(15px,1.4vw,19px);padding:4px 20px;border:2px solid var(--green);border-radius:50%;background:var(--bg)}
 .hero p{max-width:560px;color:#294a26;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
 .hero-card{background:#fff;border-radius:32px;padding:28px;box-shadow:0 30px 60px -40px rgba(20,50,20,.35);text-align:center;border:1px solid #edf2ec}
@@ -49,7 +51,7 @@ a{color:inherit;text-decoration:none}
 .icon-mosaic a{display:block;aspect-ratio:1;border-radius:50%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .icon-mosaic a:hover{transform:scale(1.1) rotate(-6deg)}
 .icon-mosaic img{width:100%;height:100%;display:block}
-.hero-card h3{font-weight:800;font-stretch:108%;font-size:26px;color:var(--green-2);margin:22px 0 6px;letter-spacing:-.01em}
+.hero-card h3{font-weight:800;font-size:26px;color:var(--green-2);margin:22px 0 6px;letter-spacing:-.01em}
 .hero-card p{font-size:15px;color:var(--muted);margin:0 auto 18px;max-width:340px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .chip{font-size:13px;font-weight:700;letter-spacing:.02em;padding:7px 14px;border-radius:999px;background:#eaf6e8;border:1px solid #cfe9ca;color:var(--green-2);display:inline-flex;align-items:center;gap:7px}
@@ -58,7 +60,7 @@ a{color:inherit;text-decoration:none}
 /* encabezado de sección */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:clamp(10px,2vw,24px) auto 24px}
 .eyebrow{display:block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
-.sec-head h2{font-weight:900;font-stretch:110%;font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.03em;margin-top:8px}
+.sec-head h2{font-weight:900;font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.03em;margin-top:8px}
 .sec-head p{color:var(--muted);max-width:360px;font-size:15px}
 
 /* tarjetas de disciplinas */
@@ -79,7 +81,7 @@ a{color:inherit;text-decoration:none}
 .disc:hover .ic{transform:scale(1.07) rotate(-5deg)}
 .disc .num{position:absolute;left:14px;top:12px;font-weight:800;font-size:12px;letter-spacing:.08em;color:#fff;opacity:.85;font-variant-numeric:tabular-nums}
 .disc .txt{padding:16px 10px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.disc h2{font-weight:800;font-stretch:108%;font-size:clamp(19px,1.6vw,23px);line-height:1.1;letter-spacing:-.015em}
+.disc h2{font-weight:800;font-size:clamp(19px,1.6vw,23px);line-height:1.1;letter-spacing:-.015em}
 .disc small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .disc .go{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:background .25s,color .25s,transform .25s}
 .disc .go svg{width:18px;height:18px}
@@ -91,7 +93,7 @@ a{color:inherit;text-decoration:none}
 
 footer{margin-top:auto;background:var(--green-2);color:rgba(255,255,255,.8);font-size:14px;border-top:6px solid var(--green)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:30px;padding-bottom:30px}
-footer b{font-weight:800;font-stretch:110%;color:#fff;font-size:20px}
+footer b{font-weight:800;color:#fff;font-size:20px}
 footer img{height:28px}
 
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-card{max-width:520px}}
