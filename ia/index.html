@@ -325,6 +325,7 @@ footer b{font-family:var(--f-display);font-weight:800;color:var(--text);font-siz
 </style>
 <link rel="stylesheet" href="../skin.css">
 <link rel="stylesheet" href="../theme.css">
+<script src="../meses.js"></script>
 <script src="../theme.js"></script>
 </head>
 <body>
@@ -393,7 +394,7 @@ footer b{font-family:var(--f-display);font-weight:800;color:var(--text);font-siz
 
 <div class="lightbox" id="lb"><img id="lbImg" alt=""></div>
 
-<script src="data_ia.js"></script>
+<script>cargarMes(["data_ia.js"])</script>
 <script>
 const KIND = {count:n=>`${n}`, playBadge:false, itemTag:()=> 'agente', note:''};
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();

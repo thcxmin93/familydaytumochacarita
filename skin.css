@@ -76,3 +76,9 @@ html[data-theme=dark] .marquee{background:color-mix(in srgb,var(--lilac) 35%,#11
 
 @media (max-width:620px){.card{border-radius:16px!important;padding:5px 5px 0!important}.ph{border-radius:11px!important}.cap{padding:9px 5px 11px!important}.hero .where{font-size:14px}}
 html[data-theme=dark] .hero .where{background:var(--lilac)}
+/* selector de mes */
+.mes-switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 26px}
+.mes-switch span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.mes-switch a{font-weight:700;font-size:14px;padding:7px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.mes-switch a:hover{border-color:var(--lilac)}
+.mes-switch a[aria-current="true"]{background:var(--lilac);border-color:var(--lilac);color:#fff}

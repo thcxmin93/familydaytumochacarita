@@ -130,6 +130,14 @@ html[data-theme=dark] .disc .go{background:color-mix(in srgb,var(--c) 26%,#181d1
 html[data-theme=dark] .disc:hover .go{background:var(--c);color:#fff}
 html[data-theme=dark] .disc.ai .go{background:#14294a;color:#8fbcff}
 html[data-theme=dark] footer{background:#0a0d0a}
+.months{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.months span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.months a{font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;background:#fff;border:1.5px solid #e2e2e2;transition:border-color .2s,background .2s}
+.months a small{font-weight:500;opacity:.7;font-size:13px}
+.months a:hover{border-color:var(--green)}
+.months a[aria-selected="true"]{background:var(--green-2);border-color:var(--green-2);color:#fff}
+html[data-theme=dark] .months a{background:#181d18;border-color:#2b332b}
+html[data-theme=dark] .months a[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#0f130f}
 </style>
 </head>
 <body>
@@ -156,13 +164,14 @@ html[data-theme=dark] footer{background:#0a0d0a}
 <div class="wrap">
   <div class="sec-head">
     <div><span class="eyebrow">Disciplinas</span><h2>¿Qué querés ver?</h2></div>
-    <p>Cada tarjeta lleva a la galería de esa disciplina, con el trabajo de cada estudiante.</p>
+    <div class="months" id="months" role="tablist" aria-label="Mes"></div>
   </div>
   <main class="grid" id="grid"></main>
 </div>
 
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="TUMO Buenos Aires"><b>Portfolio</b></span><span>TUMO Chacarita · 2026</span></div></footer>
 
+<script src="meses.js"></script>
 <script>
 const I=k=>`<img class="ic" src="icons/${k}.svg" alt="">`;
 const D=[
@@ -176,10 +185,13 @@ const D=[
  {k:'programacion',n:'Programación',s:'Animaciones con código',c:'#8a8c55',href:'programacion/index.html'}
 ];
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+document.getElementById('months').innerHTML='<span>Mes</span>'+MESES.slice().reverse().map(m=>`<a role="tab" href="${mesURL('index.html',m.id)}" ${m.id===MES.id?'aria-selected="true"':''}>${m.nombre} <small>${m.anio}</small></a>`).join('');
 document.getElementById('grid').innerHTML=D.map((d,i)=>{
+  if(d.href&&MES.disciplinas.indexOf(d.k)<0)d={...d,href:''};
+  if(d.href)d={...d,href:mesURL(d.href)};
   const soon=!d.href;
   return `<a class="disc ${d.cls||''} ${soon?'soon':''}" style="--c:${d.c}" href="${d.href||'#'}" ${/^http/.test(d.href||'')?'target="_top"':''} ${soon?'aria-disabled="true" onclick="return false"':''}>
-    <div class="art"><span class="num">${String(i+1).padStart(2,'0')}</span>${soon?'<span class="tag">próximamente</span>':''}${I(d.k)}</div>
+    <div class="art"><span class="num">${String(i+1).padStart(2,'0')}</span>${soon?'<span class="tag">sin trabajos este mes</span>':''}${I(d.k)}</div>
     <div class="txt"><div><h2>${d.n}</h2><small>${d.s}</small></div><span class="go">${ARROW}</span></div></a>`;
 }).join('');
 document.getElementById('mosaic').innerHTML=D.map(d=>`<a href="${d.href}" title="${d.n}"><img src="icons/${d.k}.svg" alt="${d.n}"></a>`).join('');
