@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 134 134">
+  <!-- Generator: Adobe Illustrator 29.7.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 8)  -->
+  <defs>
+    <style>
+      .st0 {
+        mask: url(#mask);
+      }
+
+      .st1 {
+        fill: #9d316d;
+      }
+
+      .st2 {
+        mask: url(#mask-2);
+      }
+
+      .st3 {
+        mask: url(#mask-3);
+      }
+
+      .st4 {
+        mask: url(#mask-4);
+      }
+
+      .st5 {
+        mask: url(#mask-5);
+      }
+
+      .st6 {
+        mask: url(#mask-7);
+      }
+
+      .st7 {
+        mask: url(#mask-6);
+      }
+
+      .st8 {
+        mask: url(#mask-1);
+      }
+
+      .st9 {
+        mask: url(#mask-9);
+      }
+
+      .st10 {
+        mask: url(#mask-8);
+      }
+
+      .st11 {
+        fill: #fff;
+      }
+
+      .st12 {
+        opacity: .8;
+      }
+
+      .st13 {
+        opacity: .7;
+      }
+
+      .st14 {
+        opacity: .2;
+      }
+
+      .st15 {
+        opacity: .1;
+      }
+
+      .st16 {
+        mask: url(#mask-10);
+      }
+
+      .st17 {
+        mask: url(#mask-11);
+      }
+    </style>
+    <mask id="mask" x="48.9807" y="46.5702" width="38.8291" height="38.6347" maskUnits="userSpaceOnUse">
+      <g id="mask44_60_5">
+        <path class="st11" d="M87.8009,46.5716h-38.8203v38.6332h38.8203v-38.6332Z"/>
+      </g>
+    </mask>
+    <mask id="mask-1" x="48.9807" y="46.5702" width="38.8291" height="38.6332" maskUnits="userSpaceOnUse">
+      <g id="mask45_60_5">
+        <path class="st11" d="M87.8009,46.5702h-38.8203v38.6332h38.8203v-38.6332Z"/>
+      </g>
+    </mask>
+    <mask id="mask-2" x="52.5147" y="50.088" width="35.2965" height="35.1183" maskUnits="userSpaceOnUse">
+      <g id="mask46_60_5">
+        <path class="st11" d="M87.8009,50.088h-35.2862v35.1183h35.2862v-35.1183Z"/>
+      </g>
+    </mask>
+    <mask id="mask-3" x="52.5147" y="50.088" width="35.2965" height="35.108" maskUnits="userSpaceOnUse">
+      <g id="mask47_60_5">
+        <path class="st11" d="M87.8024,50.088h-35.2877v35.108h35.2877v-35.108Z"/>
+      </g>
+    </mask>
+    <mask id="mask-4" x="52.5147" y="50.088" width="22.9582" height="22.8418" maskUnits="userSpaceOnUse">
+      <g id="mask48_60_5">
+        <path class="st11" d="M75.4641,50.088h-22.9494v22.8418h22.9494v-22.8418Z"/>
+      </g>
+    </mask>
+    <mask id="mask-5" x="52.5147" y="50.088" width="22.9582" height="22.8418" maskUnits="userSpaceOnUse">
+      <g id="mask49_60_5">
+        <path class="st11" d="M75.4641,50.088h-22.9494v22.8418h22.9494v-22.8418Z"/>
+      </g>
+    </mask>
+    <mask id="mask-6" x="42.453" y="83.4628" width="53.1435" height="11.7258" maskUnits="userSpaceOnUse">
+      <g id="mask50_60_5">
+        <path class="st11" d="M95.5965,83.4628h-53.1435v11.7243h53.1435v-11.7243Z"/>
+      </g>
+    </mask>
+    <mask id="mask-7" x="42.453" y="83.4643" width="53.1435" height="11.7243" maskUnits="userSpaceOnUse">
+      <g id="mask51_60_5">
+        <path class="st11" d="M95.5965,83.4643h-53.1435v11.7243h53.1435v-11.7243Z"/>
+      </g>
+    </mask>
+    <mask id="mask-8" x="39.0093" y="72.9225" width="13.504" height="21.895" maskUnits="userSpaceOnUse">
+      <g id="mask52_60_5">
+        <path class="st11" d="M52.5133,72.9225h-13.5031v21.8891h13.5031v-21.8891Z"/>
+      </g>
+    </mask>
+    <mask id="mask-9" x="39.0087" y="72.9284" width="13.5046" height="21.8891" maskUnits="userSpaceOnUse">
+      <g id="mask53_60_5">
+        <path class="st11" d="M52.5133,72.9284h-13.5046v21.8891h13.5046v-21.8891Z"/>
+      </g>
+    </mask>
+    <mask id="mask-10" x="40.0601" y="76.4374" width="18.7556" height="18.3654" maskUnits="userSpaceOnUse">
+      <g id="mask54_60_5">
+        <path class="st11" d="M58.8157,76.4374h-18.7556v18.355h18.7556v-18.355Z"/>
+      </g>
+    </mask>
+    <mask id="mask-11" x="40.0601" y="76.4389" width="18.7556" height="18.3639" maskUnits="userSpaceOnUse">
+      <g id="mask55_60_5">
+        <path class="st11" d="M58.8157,76.4389h-18.7556v18.355h18.7556v-18.355Z"/>
+      </g>
+    </mask>
+  </defs>
+  <circle class="st11" cx="67" cy="67" r="67"/>
+  <path class="st1" d="M97.2708,15.3629c28.6642,16.4673,38.483,52.9388,21.9348,81.4514-16.5571,28.5214-53.2068,38.2945-81.8696,21.8258C8.6717,102.1728-1.1467,65.7027,15.4012,37.1813,31.9494,8.6688,68.5992-1.1059,97.2708,15.3629Z"/>
+  <path class="st11" d="M56.0473,72.921l8.8042,8.7601,19.4226-19.3254-8.8028-8.7601-19.4153,19.3254h-.0088ZM94.8676,48.3077l-8.8028-8.7497c-.9792-.9792-2.5548-.9792-3.5341,0l-7.0593,7.0239,12.3368,12.275,7.0593-7.0328c.9792-.9704.9792-2.546,0-3.5164Z"/>
+  <g class="st15">
+    <g class="st0">
+      <g class="st8">
+        <path class="st11" d="M61.3087,85.1945l-12.328-12.2661,26.4908-26.3582,12.3383,12.275-26.5011,26.3494Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st15">
+    <g class="st2">
+      <g class="st3">
+        <path class="st11" d="M61.3102,85.196l-8.7954-8.7586,26.4834-26.3494,8.8131,8.7586-26.5011,26.3494Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st14">
+    <g class="st4">
+      <g class="st5">
+        <path class="st11" d="M52.5147,69.4046l3.5341,3.5164,19.4241-19.3254-3.5341-3.5075-19.4241,19.3166Z"/>
+      </g>
+    </g>
+  </g>
+  <path class="st11" d="M93.105,83.4614s-6.9253,4.0141-35.6602,10.5742v1.1398l35.6602-1.7803c1.3798,0,2.493-1.1117,2.493-2.4826v-4.9683c0-1.3797-1.1132-2.4827-2.493-2.4827Z"/>
+  <g class="st15">
+    <g class="st7">
+      <g class="st6">
+        <path class="st11" d="M42.453,95.1886l50.6505-1.7817,2.493-7.4584-2.493-2.4842-33.5589,3.4987-17.0916,8.2255Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st13">
+    <g class="st10">
+      <g class="st9">
+        <path class="st11" d="M40.0336,94.8175l12.4797-18.3742-3.5341-3.5149-1.7626,1.7523-7.2551,14.5545s-2.1896,4.0863.0721,5.5823Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st16">
+      <g class="st17">
+        <path class="st11" d="M52.5133,76.4389l-12.4532,18.3285s.0618.0089.0972.0354l18.6584-12.0895-6.2936-6.2656-.0088-.0088Z"/>
+      </g>
+    </g>
+  </g>
+  <path class="st11" d="M58.8157,82.7045l-18.6584,12.088c1.0249.5699,2.6535.4815,4.799-.5875,0,0,9.302-5.4911,14.5986-7.2449l1.7626-1.7537-2.5018-2.493v-.0088Z"/>
+  <metadata>
+    <sfw xmlns="http://ns.adobe.com/SaveForWeb/1.0/">
+      <slices/>
+      <sliceSourceBounds x="1.43" y="-135.54" width="134" height="134" bottomLeftOrigin="true"/>
+    </sfw>
+  </metadata>
+</svg>

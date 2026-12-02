@@ -44,8 +44,8 @@ html,body{overflow-x:clip}
 .disc .art{position:relative;aspect-ratio:4/3;background:var(--c);display:grid;place-items:center;overflow:hidden}
 .disc .art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.22) 1.2px,transparent 0);background-size:18px 18px}
 .disc .art::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);right:-18%;bottom:-30%}
-.disc svg{position:relative;z-index:1;width:46%;height:auto;color:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.disc:hover svg{transform:scale(1.08) rotate(-4deg)}
+.disc .ic{position:relative;z-index:1;width:52%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.disc:hover .ic{transform:scale(1.08) rotate(-4deg)}
 .disc .txt{padding:16px 18px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .disc h2{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,1.7vw,26px);line-height:1.05;letter-spacing:-.01em}
 .disc small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
@@ -104,16 +104,7 @@ footer img{height:28px}
 <footer><span style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="TUMO Buenos Aires"><b>Portfolio</b></span><span>TUMO Chacarita · Octubre 2026</span></footer>
 
 <script>
-const I={
- modelado:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6 54 18v28L32 58 10 46V18z"/><path d="M10 18l22 12 22-12M32 30v28"/></svg>',
- dibujo:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M44 8l12 12L22 54H10V42z"/><path d="M36 16l12 12M10 42l12 12"/><path d="M40 56h14" opacity=".7"/></svg>',
- cine:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="26" width="48" height="30" rx="3"/><path d="M8 26l-1-10 46-8 2 10z"/><path d="M18 14l6 9M30 12l6 9M42 10l6 9"/><path d="M28 34v14l12-7z" fill="currentColor"/></svg>',
- videojuegos:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 18h28c8 0 12 6 13 14l2 12c1 6-6 10-10 5l-6-7H19l-6 7c-4 5-11 1-10-5l2-12c1-8 5-14 13-14z"/><path d="M20 28v10M15 33h10"/><circle cx="43" cy="29" r="2" fill="currentColor"/><circle cx="49" cy="35" r="2" fill="currentColor"/></svg>',
- ia:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 8c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z"/><path d="M48 36c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/><path d="M14 46c.6 3 1.6 4 4.6 4.6-3 .6-4 1.6-4.6 4.6-.6-3-1.6-4-4.6-4.6 3-.6 4-1.6 4.6-4.6z"/></svg>',
- musica:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 46V12l30-6v34"/><path d="M24 22l30-6"/><ellipse cx="17" cy="46" rx="8" ry="6"/><ellipse cx="47" cy="40" rx="8" ry="6"/></svg>',
- fotografia:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22c0-3 2-5 5-5h8l4-6h14l4 6h8c3 0 5 2 5 5v26c0 3-2 5-5 5H13c-3 0-5-2-5-5z"/><circle cx="32" cy="34" r="10"/><circle cx="49" cy="25" r="1.5" fill="currentColor"/></svg>',
- programacion:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="52" height="44" rx="5"/><path d="M6 20h52"/><path d="M24 30l-7 7 7 7M40 30l7 7-7 7M35 28l-6 18"/></svg>'
-};
+const I=k=>`<img class="ic" src="icons/${k}.svg" alt="">`;
 const D=[
  {k:'modelado',n:'Modelado 3D',s:'Casas modeladas en Maya',c:'#747b35',href:'modelado.html'},
  {k:'dibujo',n:'Dibujo',s:'Personajes e ilustración',c:'#9f306e',href:'dibujo/index.html'},
@@ -127,7 +118,7 @@ const D=[
 document.getElementById('grid').innerHTML=D.map(d=>{
   const soon=!d.href;
   return `<a class="disc ${d.cls||''} ${soon?'soon':''}" style="--c:${d.c}" href="${d.href||'#'}" ${/^http/.test(d.href||'')?'target="_top"':''} ${soon?'aria-disabled="true" onclick="return false"':''}>
-    <div class="art">${soon?'<span class="tag">próximamente</span>':''}${I[d.k]}</div>
+    <div class="art">${soon?'<span class="tag">próximamente</span>':''}${I(d.k)}</div>
     <div class="txt"><div><h2>${d.n}</h2><small>${d.s}</small></div><span class="go">→</span></div></a>`;
 }).join('');
 

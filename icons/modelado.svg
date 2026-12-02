@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 134 134">
+  <!-- Generator: Adobe Illustrator 29.7.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 8)  -->
+  <defs>
+    <style>
+      .st0 {
+        mask: url(#mask);
+      }
+
+      .st1 {
+        fill: #787625;
+      }
+
+      .st2 {
+        mask: url(#mask-2);
+      }
+
+      .st3 {
+        mask: url(#mask-3);
+      }
+
+      .st4 {
+        mask: url(#mask-4);
+      }
+
+      .st5 {
+        mask: url(#mask-5);
+      }
+
+      .st6 {
+        mask: url(#mask-7);
+      }
+
+      .st7 {
+        mask: url(#mask-6);
+      }
+
+      .st8 {
+        mask: url(#mask-1);
+      }
+
+      .st9 {
+        mask: url(#mask-9);
+      }
+
+      .st10 {
+        mask: url(#mask-8);
+      }
+
+      .st11 {
+        fill: #fff;
+      }
+
+      .st12 {
+        opacity: .8;
+      }
+
+      .st13 {
+        opacity: .75;
+      }
+
+      .st14 {
+        opacity: .7;
+      }
+
+      .st15 {
+        opacity: .6;
+      }
+
+      .st16 {
+        opacity: .5;
+      }
+
+      .st17 {
+        opacity: .2;
+      }
+
+      .st18 {
+        mask: url(#mask-31);
+      }
+
+      .st19 {
+        mask: url(#mask-35);
+      }
+
+      .st20 {
+        mask: url(#mask-30);
+      }
+
+      .st21 {
+        mask: url(#mask-34);
+      }
+
+      .st22 {
+        mask: url(#mask-33);
+      }
+
+      .st23 {
+        mask: url(#mask-32);
+      }
+
+      .st24 {
+        mask: url(#mask-10);
+      }
+
+      .st25 {
+        mask: url(#mask-14);
+      }
+
+      .st26 {
+        mask: url(#mask-18);
+      }
+
+      .st27 {
+        mask: url(#mask-11);
+      }
+
+      .st28 {
+        mask: url(#mask-16);
+      }
+
+      .st29 {
+        mask: url(#mask-13);
+      }
+
+      .st30 {
+        mask: url(#mask-19);
+      }
+
+      .st31 {
+        mask: url(#mask-12);
+      }
+
+      .st32 {
+        mask: url(#mask-17);
+      }
+
+      .st33 {
+        mask: url(#mask-15);
+      }
+
+      .st34 {
+        mask: url(#mask-22);
+      }
+
+      .st35 {
+        mask: url(#mask-21);
+      }
+
+      .st36 {
+        mask: url(#mask-20);
+      }
+
+      .st37 {
+        mask: url(#mask-36);
+      }
+
+      .st38 {
+        mask: url(#mask-25);
+      }
+
+      .st39 {
+        mask: url(#mask-24);
+      }
+
+      .st40 {
+        mask: url(#mask-23);
+      }
+
+      .st41 {
+        mask: url(#mask-37);
+      }
+
+      .st42 {
+        mask: url(#mask-28);
+      }
+
+      .st43 {
+        mask: url(#mask-29);
+      }
+
+      .st44 {
+        mask: url(#mask-26);
+      }
+
+      .st45 {
+        mask: url(#mask-27);
+      }
+    </style>
+    <mask id="mask" x="53.0758" y="39.7568" width="5.6456" height="5.6221" maskUnits="userSpaceOnUse">
+      <g id="mask1_60_5">
+        <path class="st11" d="M58.7214,39.7582h-5.6456v5.6206h5.6456v-5.6206Z"/>
+      </g>
+    </mask>
+    <mask id="mask-1" x="53.0758" y="39.7568" width="5.6456" height="5.6221" maskUnits="userSpaceOnUse">
+      <g id="mask2_60_5">
+        <path class="st11" d="M58.7214,39.7597h-5.6442v5.6192h5.6442v-5.6192Z"/>
+      </g>
+    </mask>
+    <mask id="mask-2" x="73.8119" y="39.7568" width="5.6472" height="5.6221" maskUnits="userSpaceOnUse">
+      <g id="mask3_60_5">
+        <path class="st11" d="M79.4591,39.7582h-5.6472v5.6206h5.6472v-5.6206Z"/>
+      </g>
+    </mask>
+    <mask id="mask-3" x="73.8104" y="39.7568" width="5.6486" height="5.6221" maskUnits="userSpaceOnUse">
+      <g id="mask4_60_5">
+        <path class="st11" d="M79.4576,39.7597h-5.6472v5.6192h5.6472v-5.6192Z"/>
+      </g>
+    </mask>
+    <mask id="mask-4" x="88.6889" y="54.5616" width="5.6427" height="5.6147" maskUnits="userSpaceOnUse">
+      <g id="mask5_60_5">
+        <path class="st11" d="M94.3315,54.5616h-5.6427v5.6147h5.6427v-5.6147Z"/>
+      </g>
+    </mask>
+    <mask id="mask-5" x="88.6889" y="54.5601" width="5.6427" height="5.6162" maskUnits="userSpaceOnUse">
+      <g id="mask6_60_5">
+        <path class="st11" d="M94.3315,54.5601h-5.6427v5.6162h5.6427v-5.6162Z"/>
+      </g>
+    </mask>
+    <mask id="mask-6" x="38.2857" y="74.6719" width="5.6501" height="5.6133" maskUnits="userSpaceOnUse">
+      <g id="mask7_60_5">
+        <path class="st11" d="M43.9358,74.6719h-5.6501v5.6133h5.6501v-5.6133Z"/>
+      </g>
+    </mask>
+    <mask id="mask-7" x="38.2857" y="74.6719" width="5.6501" height="5.6148" maskUnits="userSpaceOnUse">
+      <g id="mask8_60_5">
+        <path class="st11" d="M43.9358,74.6719h-5.6501v5.6148h5.6501v-5.6148Z"/>
+      </g>
+    </mask>
+    <mask id="mask-8" x="38.2857" y="54.9577" width="5.6501" height="5.6177" maskUnits="userSpaceOnUse">
+      <g id="mask9_60_5">
+        <path class="st11" d="M43.9358,54.9591h-5.6501v5.6162h5.6501v-5.6162Z"/>
+      </g>
+    </mask>
+    <mask id="mask-9" x="38.2857" y="54.9577" width="5.6501" height="5.6177" maskUnits="userSpaceOnUse">
+      <g id="mask10_60_5">
+        <path class="st11" d="M43.9358,54.9591h-5.6501v5.6162h5.6501v-5.6162Z"/>
+      </g>
+    </mask>
+    <mask id="mask-10" x="73.5512" y="89.7314" width="5.6457" height="5.6191" maskUnits="userSpaceOnUse">
+      <g id="mask11_60_5">
+        <path class="st11" d="M79.197,89.7329h-5.6457v5.6177h5.6457v-5.6177Z"/>
+      </g>
+    </mask>
+    <mask id="mask-11" x="73.5512" y="89.7314" width="5.6457" height="5.6191" maskUnits="userSpaceOnUse">
+      <g id="mask12_60_5">
+        <path class="st11" d="M79.197,89.7329h-5.6442v5.6177h5.6442v-5.6177Z"/>
+      </g>
+    </mask>
+    <mask id="mask-12" x="53.0758" y="89.7314" width="5.6456" height="5.6191" maskUnits="userSpaceOnUse">
+      <g id="mask13_60_5">
+        <path class="st11" d="M58.7214,89.7329h-5.6456v5.6177h5.6456v-5.6177Z"/>
+      </g>
+    </mask>
+    <mask id="mask-13" x="53.0758" y="89.7314" width="5.6456" height="5.6191" maskUnits="userSpaceOnUse">
+      <g id="mask14_60_5">
+        <path class="st11" d="M58.7214,89.7329h-5.6442v5.6177h5.6442v-5.6177Z"/>
+      </g>
+    </mask>
+    <mask id="mask-14" x="76.3285" y="57.4595" width="15.0919" height="20.0249" maskUnits="userSpaceOnUse">
+      <g id="mask15_60_5">
+        <path class="st11" d="M91.4204,57.4595h-15.0919v20.0249h15.0919v-20.0249Z"/>
+      </g>
+    </mask>
+    <mask id="mask-15" x="76.3285" y="57.4595" width="15.0919" height="20.0249" maskUnits="userSpaceOnUse">
+      <g id="mask16_60_5">
+        <path class="st11" d="M91.4204,57.4595h-15.0919v20.0249h15.0919v-20.0249Z"/>
+      </g>
+    </mask>
+    <mask id="mask-16" x="41.1145" y="57.4595" width="15.0919" height="20.0249" maskUnits="userSpaceOnUse">
+      <g id="mask17_60_5">
+        <path class="st11" d="M56.2063,57.4595h-15.0919v20.0249h15.0919v-20.0249Z"/>
+      </g>
+    </mask>
+    <mask id="mask-17" x="41.1145" y="57.4595" width="15.0919" height="20.0249" maskUnits="userSpaceOnUse">
+      <g id="mask18_60_5">
+        <path class="st11" d="M56.2063,57.4595h-15.0919v20.0249h15.0919v-20.0249Z"/>
+      </g>
+    </mask>
+    <mask id="mask-18" x="56.2063" y="42.4441" width="20.1221" height="15.0153" maskUnits="userSpaceOnUse">
+      <g id="mask19_60_5">
+        <path class="st11" d="M76.3285,42.4441h-20.1221v15.0153h20.1221v-15.0153Z"/>
+      </g>
+    </mask>
+    <mask id="mask-19" x="56.2063" y="42.4441" width="20.1221" height="15.0153" maskUnits="userSpaceOnUse">
+      <g id="mask20_60_5">
+        <path class="st11" d="M76.3285,42.4441h-20.1221v15.0153h20.1221v-15.0153Z"/>
+      </g>
+    </mask>
+    <mask id="mask-20" x="56.2063" y="77.4844" width="20.1221" height="15.0095" maskUnits="userSpaceOnUse">
+      <g id="mask21_60_5">
+        <path class="st11" d="M76.3285,77.4844h-20.1221v15.0095h20.1221v-15.0095Z"/>
+      </g>
+    </mask>
+    <mask id="mask-21" x="56.2063" y="77.4844" width="20.1221" height="15.0095" maskUnits="userSpaceOnUse">
+      <g id="mask22_60_5">
+        <path class="st11" d="M76.3285,77.4844h-20.1221v15.0095h20.1221v-15.0095Z"/>
+      </g>
+    </mask>
+    <mask id="mask-22" x="41.1145" y="77.4844" width="15.0934" height="15.0109" maskUnits="userSpaceOnUse">
+      <g id="mask23_60_5">
+        <path class="st11" d="M56.2079,77.4844h-15.0934v15.0095h15.0934v-15.0095Z"/>
+      </g>
+    </mask>
+    <mask id="mask-23" x="41.1145" y="77.4844" width="15.0934" height="15.0109" maskUnits="userSpaceOnUse">
+      <g id="mask24_60_5">
+        <path class="st11" d="M56.2063,77.4844h-15.0919v15.0095h15.0919v-15.0095Z"/>
+      </g>
+    </mask>
+    <mask id="mask-24" x="41.1145" y="42.4441" width="15.0934" height="15.0153" maskUnits="userSpaceOnUse">
+      <g id="mask25_60_5">
+        <path class="st11" d="M56.2079,42.4441h-15.0934v15.0153h15.0934v-15.0153Z"/>
+      </g>
+    </mask>
+    <mask id="mask-25" x="41.1145" y="42.4441" width="15.0934" height="15.0153" maskUnits="userSpaceOnUse">
+      <g id="mask26_60_5">
+        <path class="st11" d="M56.2063,42.4441h-15.0919v15.0153h15.0919v-15.0153Z"/>
+      </g>
+    </mask>
+    <mask id="mask-26" x="76.3285" y="42.4441" width="15.0919" height="15.0153" maskUnits="userSpaceOnUse">
+      <g id="mask27_60_5">
+        <path class="st11" d="M91.4204,42.4441h-15.0919v15.0153h15.0919v-15.0153Z"/>
+      </g>
+    </mask>
+    <mask id="mask-27" x="76.3285" y="42.4441" width="15.0919" height="15.0153" maskUnits="userSpaceOnUse">
+      <g id="mask28_60_5">
+        <path class="st11" d="M91.4204,42.4441h-15.0904v15.0153h15.0904v-15.0153Z"/>
+      </g>
+    </mask>
+    <mask id="mask-28" x="88.6889" y="74.6719" width="5.6427" height="5.6133" maskUnits="userSpaceOnUse">
+      <g id="mask29_60_5">
+        <path class="st11" d="M94.3315,74.6719h-5.6427v5.6133h5.6427v-5.6133Z"/>
+      </g>
+    </mask>
+    <mask id="mask-29" x="88.6889" y="74.6719" width="5.6427" height="5.6148" maskUnits="userSpaceOnUse">
+      <g id="mask30_60_5">
+        <path class="st11" d="M94.3315,74.6719h-5.6427v5.6148h5.6427v-5.6148Z"/>
+      </g>
+    </mask>
+    <mask id="mask-30" x="74.1226" y="74.9723" width="5.0302" height="5.0051" maskUnits="userSpaceOnUse">
+      <g id="mask31_60_5">
+        <path class="st11" d="M79.1528,74.9723h-5.0302v5.0051h5.0302v-5.0051Z"/>
+      </g>
+    </mask>
+    <mask id="mask-31" x="74.1226" y="74.9723" width="5.0302" height="5.0051" maskUnits="userSpaceOnUse">
+      <g id="mask32_60_5">
+        <path class="st11" d="M79.1528,74.9723h-5.0286v5.0051h5.0286v-5.0051Z"/>
+      </g>
+    </mask>
+    <mask id="mask-32" x="53.3895" y="74.9723" width="5.0316" height="5.0051" maskUnits="userSpaceOnUse">
+      <g id="mask33_60_5">
+        <path class="st11" d="M58.4195,74.9723h-5.0301v5.0051h5.0301v-5.0051Z"/>
+      </g>
+    </mask>
+    <mask id="mask-33" x="53.3895" y="74.9723" width="5.0316" height="5.0051" maskUnits="userSpaceOnUse">
+      <g id="mask34_60_5">
+        <path class="st11" d="M58.4195,74.9723h-5.0301v5.0051h5.0301v-5.0051Z"/>
+      </g>
+    </mask>
+    <mask id="mask-34" x="74.1226" y="54.8634" width="5.0302" height="5.0096" maskUnits="userSpaceOnUse">
+      <g id="mask35_60_5">
+        <path class="st11" d="M79.1528,54.8634h-5.0302v5.0096h5.0302v-5.0096Z"/>
+      </g>
+    </mask>
+    <mask id="mask-35" x="74.1226" y="54.8634" width="5.0302" height="5.0096" maskUnits="userSpaceOnUse">
+      <g id="mask36_60_5">
+        <path class="st11" d="M79.1528,54.8634h-5.0286v5.0096h5.0286v-5.0096Z"/>
+      </g>
+    </mask>
+    <mask id="mask-36" x="53.3895" y="54.8634" width="5.0316" height="5.0096" maskUnits="userSpaceOnUse">
+      <g id="mask37_60_5">
+        <path class="st11" d="M58.4195,54.8634h-5.0301v5.0096h5.0301v-5.0096Z"/>
+      </g>
+    </mask>
+    <mask id="mask-37" x="53.3895" y="54.8634" width="5.0316" height="5.0096" maskUnits="userSpaceOnUse">
+      <g id="mask38_60_5">
+        <path class="st11" d="M58.4195,54.8634h-5.0301v5.0096h5.0301v-5.0096Z"/>
+      </g>
+    </mask>
+  </defs>
+  <circle class="st11" cx="67" cy="67" r="67"/>
+  <path class="st1" d="M118.3986,37.118c16.4334,28.4095,6.6234,64.8457-21.7861,81.2806-28.4094,16.4334-64.8442,6.6235-81.279-21.7861C-1.1014,68.203,8.7085,31.7683,37.118,15.3334c28.4095-16.4349,64.8458-6.6249,81.2807,21.7846Z"/>
+  <g class="st12">
+    <g class="st0">
+      <g class="st8">
+        <path class="st11" d="M58.72,42.8726c0,1.3812-1.1221,2.5048-2.5121,2.5048h-.617c-1.3901,0-2.5151-1.1235-2.5151-2.5048v-.6111c0-1.3812,1.125-2.5048,2.5151-2.5048h.617c1.39,0,2.5121,1.1235,2.5121,2.5048v.6111Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st2">
+      <g class="st3">
+        <path class="st11" d="M79.4591,42.8726c0,1.3812-1.1279,2.5048-2.5195,2.5048h-.6111c-1.3842,0-2.5166-1.1235-2.5166-2.5048v-.6111c0-1.3812,1.1324-2.5048,2.5166-2.5048h.6111c1.3915,0,2.5195,1.1235,2.5195,2.5048v.6111Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st4">
+      <g class="st5">
+        <path class="st11" d="M94.3315,57.6745c0,1.3842-1.1235,2.5003-2.5136,2.5003h-.6126c-1.393,0-2.5151-1.1162-2.5151-2.5003v-.6125c0-1.3842,1.1221-2.5003,2.5151-2.5003h.6126c1.39,0,2.5136,1.1162,2.5136,2.5003v.6125Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st7">
+      <g class="st6">
+        <path class="st11" d="M43.9358,77.7848c0,1.3842-1.1294,2.5003-2.5165,2.5003h-.617c-1.3856,0-2.5165-1.1162-2.5165-2.5003v-.6096c0-1.3857,1.1309-2.5033,2.5165-2.5033h.617c1.3871,0,2.5165,1.1177,2.5165,2.5033v.6096Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st10">
+      <g class="st9">
+        <path class="st11" d="M43.9358,58.0691c0,1.3871-1.1294,2.5048-2.5165,2.5048h-.617c-1.3856,0-2.5165-1.1176-2.5165-2.5048v-.6111c0-1.3812,1.1309-2.5003,2.5165-2.5003h.617c1.3871,0,2.5165,1.1191,2.5165,2.5003v.6111Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st24">
+      <g class="st27">
+        <path class="st11" d="M76.0561,89.7314h.6346c1.3827,0,2.5048,1.1221,2.5048,2.5048v.6111c0,1.3812-1.1206,2.5018-2.5018,2.5018h-.6405c-1.3812,0-2.5019-1.1206-2.5019-2.5018v-.6111c0-1.3827,1.1221-2.5048,2.5048-2.5048Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st31">
+      <g class="st29">
+        <path class="st11" d="M58.72,92.8443c0,1.3842-1.1221,2.5048-2.5121,2.5048h-.617c-1.3901,0-2.5151-1.1206-2.5151-2.5048v-.6111c0-1.3827,1.125-2.5018,2.5151-2.5018h.617c1.39,0,2.5121,1.1191,2.5121,2.5018v.6111Z"/>
+      </g>
+    </g>
+  </g>
+  <path class="st11" d="M76.3285,57.4595h-20.1221v20.0249h20.1221v-20.0249Z"/>
+  <g class="st14">
+    <g class="st25">
+      <g class="st33">
+        <path class="st11" d="M91.4204,57.4595h-15.0919v20.0249h15.0919v-20.0249Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st13">
+    <g class="st28">
+      <g class="st32">
+        <path class="st11" d="M56.2063,57.4595h-15.0919v20.0249h15.0919v-20.0249Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st15">
+    <g class="st26">
+      <g class="st30">
+        <path class="st11" d="M76.3285,42.4441h-20.1221v15.0153h20.1221v-15.0153Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st13">
+    <g class="st36">
+      <g class="st35">
+        <path class="st11" d="M76.3285,77.4844h-20.1221v15.0095h20.1221v-15.0095Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st16">
+    <g class="st34">
+      <g class="st40">
+        <path class="st11" d="M56.2079,92.4953v-15.0109h-15.0934l15.0934,15.0109Z"/>
+      </g>
+    </g>
+  </g>
+  <path class="st11" d="M76.3285,92.4953v-15.0109h15.0904l-15.0904,15.0109Z"/>
+  <g class="st16">
+    <g class="st39">
+      <g class="st38">
+        <path class="st11" d="M56.2079,42.4441v15.0153h-15.0934l15.0934-15.0153Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st17">
+    <g class="st44">
+      <g class="st45">
+        <path class="st11" d="M76.3285,42.4441v15.0153h15.0919l-15.0919-15.0153Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st42">
+      <g class="st43">
+        <path class="st11" d="M94.3315,77.7848c0,1.3842-1.1235,2.5003-2.5136,2.5003h-.6126c-1.393,0-2.5151-1.1162-2.5151-2.5003v-.6096c0-1.3857,1.1221-2.5033,2.5151-2.5033h.6126c1.39,0,2.5136,1.1177,2.5136,2.5033v.6096Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st20">
+      <g class="st18">
+        <path class="st11" d="M79.1528,77.748c0,1.234-1.0013,2.2294-2.2427,2.2294h-.5448c-1.2398,0-2.2427-.9954-2.2427-2.2294v-.5389c0-1.2384,1.0028-2.2368,2.2427-2.2368h.5448c1.2414,0,2.2427.9984,2.2427,2.2368v.5389Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st23">
+      <g class="st22">
+        <path class="st11" d="M58.4211,77.748c0,1.234-1.0057,2.2294-2.2456,2.2294h-.5463c-1.2384,0-2.2383-.9954-2.2383-2.2294v-.5389c0-1.2384.9999-2.2368,2.2383-2.2368h.5463c1.2399,0,2.2456.9984,2.2456,2.2368v.5389Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st21">
+      <g class="st19">
+        <path class="st11" d="M79.1528,57.6392c0,1.2325-1.0013,2.2338-2.2427,2.2338h-.5448c-1.2398,0-2.2427-1.0013-2.2427-2.2338v-.5419c0-1.2354,1.0028-2.2338,2.2427-2.2338h.5448c1.2414,0,2.2427.9984,2.2427,2.2338v.5419Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="st12">
+    <g class="st37">
+      <g class="st41">
+        <path class="st11" d="M58.4211,57.6392c0,1.2325-1.0057,2.2338-2.2456,2.2338h-.5463c-1.2384,0-2.2383-1.0013-2.2383-2.2338v-.5419c0-1.2354.9999-2.2338,2.2383-2.2338h.5463c1.2399,0,2.2456.9984,2.2456,2.2338v.5419Z"/>
+      </g>
+    </g>
+  </g>
+  <metadata>
+    <sfw xmlns="http://ns.adobe.com/SaveForWeb/1.0/">
+      <slices/>
+      <sliceSourceBounds x="1.43" y="-135.54" width="134" height="134" bottomLeftOrigin="true"/>
+    </sfw>
+  </metadata>
+</svg>
