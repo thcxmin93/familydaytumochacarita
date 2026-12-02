@@ -1,0 +1,1 @@
+window.ALUMNOS=[{"id": "prueba-dos", "name": "Prueba Dos", "group": "Lunes 08:30", "turno": "mañana", "items": [{"k": "audio", "src": "meses/2099-01/musica/prueba-dos/01.mp3", "t": "t"}]}];

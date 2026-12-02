@@ -1,0 +1,1 @@
+window.ALUMNOS=[{"id": "prueba-uno", "name": "Prueba Uno", "group": "Lunes 08:30", "turno": "mañana", "items": [{"k": "img", "src": "meses/2099-01/dibujo/prueba-uno/01.jpg", "thumb": "meses/2099-01/dibujo/prueba-uno/01_t.jpg"}], "cover": "meses/2099-01/dibujo/prueba-uno/01_t.jpg"}];

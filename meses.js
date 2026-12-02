@@ -3,7 +3,9 @@
             si no, los datos del mes están en <disciplina>/meses/<id>/ */
 window.MESES=[
   {id:'2026-10',nombre:'Octubre',anio:2026,carpeta:'',
-   disciplinas:['modelado','dibujo','cine','videojuegos','ia','musica','fotografia','programacion']}
+   disciplinas:['modelado','dibujo','cine','videojuegos','ia','musica','fotografia','programacion']},
+  {id:'2099-01',nombre:'Enero',anio:2099,
+   disciplinas:["dibujo", "musica"]}
 ];
 (function(){
   var M=window.MESES, q=new URLSearchParams(location.search).get('mes');
