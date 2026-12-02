@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio · TUMO Chacarita</title>
 <link rel="preload" href="fonts/Maax-Black.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("tema")==="dark"||(!localStorage.getItem("tema")&&matchMedia("(prefers-color-scheme: dark)").matches&&0))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
 @font-face{font-family:"Maax";src:url(fonts/Maax-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Maax";src:url(fonts/Maax-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
@@ -106,12 +107,35 @@ footer img{height:28px}
   footer .wrap{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* modo oscuro (botón del puntito) */
+.dot{cursor:pointer;padding:0;font:inherit;transition:background .3s,border-color .3s}
+.dot:hover{transform:scale(1.06)}
+body,.topbar,.hero-card,.disc,.badge,.chip{transition:background-color .35s,color .35s,border-color .35s}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark] body{--bg:#0f130f;--ink:#f1f3f0;--muted:#a3b2a4;background:var(--bg);color:var(--ink)}
+html[data-theme=dark] .topbar{background:rgba(15,19,15,.82);border-bottom-color:#232a23}
+html[data-theme=dark] .brand img{filter:none}
+html[data-theme=dark] .brand i{background:#3a443a}
+html[data-theme=dark] .dot{background:#1b211b;border-color:#2d362d}
+html[data-theme=dark] .dot::after{background:#f1f3f0;box-shadow:inset -5px -2px 0 0 var(--green);animation:none}
+html[data-theme=dark] .badge,html[data-theme=dark] .chip{background:#1c2f1a;border-color:#2f5a2b;color:#bfe7b8}
+html[data-theme=dark] .hero p{color:#cfe2cb}
+html[data-theme=dark] .sticker b{background:var(--green);color:#0f130f}
+html[data-theme=dark] .sticker span{background:var(--bg)}
+html[data-theme=dark] .hero-card{background:#181d18;border-color:#252d25;box-shadow:0 30px 60px -40px #000}
+html[data-theme=dark] .hero-card h3{color:#bfe7b8}
+html[data-theme=dark] .disc{background:#181d18;border-color:#252d25;box-shadow:0 24px 40px -30px #000}
+html[data-theme=dark] .disc .go{background:color-mix(in srgb,var(--c) 26%,#181d18);color:color-mix(in srgb,var(--c) 55%,#fff)}
+html[data-theme=dark] .disc:hover .go{background:var(--c);color:#fff}
+html[data-theme=dark] .disc.ai .go{background:#14294a;color:#8fbcff}
+html[data-theme=dark] footer{background:#0a0d0a}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html"><img src="logo.png" alt="TUMO Buenos Aires"><i></i><span><b>Chacarita</b><small>Portfolio de talleres</small></span></a>
-  <span class="tb-right"><span class="dot" aria-hidden="true"></span><span class="pill">Workshops 2026</span></span>
+  <span class="tb-right"><button class="dot" id="theme" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro"></button><span class="pill">Workshops 2026</span></span>
 </header>
 
 <section class="hero wrap">
@@ -165,6 +189,12 @@ try{
   history.pushState({panel:1},'',location.href);
   window.addEventListener('popstate',()=>history.pushState({panel:1},'',location.href));
 }catch(e){}
+</script>
+<script>
+(function(){var b=document.getElementById('theme'),r=document.documentElement;
+function set(t){if(t==='dark')r.dataset.theme='dark';else delete r.dataset.theme;b.setAttribute('aria-label',t==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');try{localStorage.setItem('tema',t)}catch(e){}}
+set(r.dataset.theme==='dark'?'dark':'light');
+b.addEventListener('click',function(){set(r.dataset.theme==='dark'?'light':'dark')});})();
 </script>
 </body>
 </html>
