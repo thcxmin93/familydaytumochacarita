@@ -1,0 +1,21 @@
+/* Modo oscuro compartido (botón del puntito). Se activa con html[data-theme=dark]. */
+.theme-dot{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s,background .3s}
+.theme-dot:hover{transform:scale(1.06);background:rgba(255,255,255,.2)}
+.theme-dot::after{content:"";width:14px;height:14px;border-radius:50%;background:#fff;transition:box-shadow .3s}
+html[data-theme=dark] .theme-dot::after{box-shadow:inset -5px -2px 0 0 var(--lilac,#5EB656)}
+.topbar .tb-tools{display:flex;align-items:center;gap:10px}
+
+html[data-theme=dark]{color-scheme:dark;
+  --bg:color-mix(in srgb,var(--lilac) 7%,#0d0f0e);
+  --bg-2:color-mix(in srgb,var(--lilac) 9%,#151716);
+  --panel:color-mix(in srgb,var(--lilac) 14%,#161817);
+  --line:color-mix(in srgb,var(--lilac) 26%,#262a28);
+  --paper:color-mix(in srgb,var(--lilac) 8%,#1a1c1b);
+  --text:#eeefec;--ink:#eeefec;
+  --muted:color-mix(in srgb,var(--lilac) 18%,#b4b8b4);--ink-2:color-mix(in srgb,var(--lilac) 18%,#b4b8b4);
+  --lilac-2:color-mix(in srgb,var(--lilac) 60%,#fff);
+  --tape:color-mix(in srgb,var(--lilac) 30%,transparent);
+  --shadow:0 18px 36px -18px rgba(0,0,0,.8)}
+html[data-theme=dark] body{background-image:none}
+html[data-theme=dark] :is(.vlabel,.turno,.sort,.search,.close,.items button,.sugs button,.msg.bot,.itch,.itch .links.small a,.agent,.sidecode .ctabs button){background:var(--paper)!important;color:var(--text)}
+html[data-theme=dark] :is(.search input,.sort,select,input,textarea){color:var(--text)}

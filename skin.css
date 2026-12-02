@@ -1,0 +1,78 @@
+/* Estilo compartido de las páginas de disciplinas (mismo lenguaje que el inicio y la web de TUMO Chacarita) */
+@font-face{font-family:"Maax";src:url(fonts/Maax-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Maax";src:url(fonts/Maax-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Maax";src:url(fonts/Maax-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Maax";src:url(fonts/Maax-Black.woff2) format("woff2");font-weight:800 900;font-display:swap}
+:root{--f-display:"Maax",system-ui,sans-serif;--f-body:"Maax",system-ui,sans-serif;--f-pixel:"Maax",system-ui,sans-serif;
+  --bg:color-mix(in srgb,var(--lilac) 4%,#f2f2f2);--bg-2:#fff;--paper:#fff;--line:color-mix(in srgb,var(--lilac) 14%,#e6e6e6);
+  --shadow:0 22px 40px -30px rgba(15,25,15,.45)}
+html,body{background:var(--bg)}
+body{background-image:none!important;letter-spacing:.005em}
+
+/* barra superior clara */
+.topbar{background:color-mix(in srgb,var(--bg) 84%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)!important;border-bottom:1px solid var(--line);box-shadow:none!important}
+.topbar .brand-logo{filter:invert(1)}
+.topbar .brand-sep{background:var(--line)}
+.topbar .brand b{font-weight:800;color:var(--ink)}
+.topbar .brand small{color:var(--muted)}
+.tb-home{color:#fff!important;background:var(--lilac);border:0!important;font-weight:700!important;padding:8px 16px!important;transition:background .2s,transform .2s}
+.tb-home:hover{background:var(--lilac-2)!important;transform:translateX(-2px)}
+.topbar .theme-dot{background:#fff;border-color:var(--line)}
+.topbar .theme-dot:hover{background:#fff}
+.topbar .theme-dot::after{background:var(--lilac)}
+
+/* portada */
+.px{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--lilac-2);
+  background:color-mix(in srgb,var(--lilac) 10%,#fff);border:1px solid color-mix(in srgb,var(--lilac) 25%,#fff);padding:6px 15px;border-radius:999px}
+.hero h1{font-weight:900;letter-spacing:-.04em;line-height:.9;font-size:clamp(50px,6.8vw,120px)}
+.hero h1 em{color:var(--lilac)}
+.hero .where{font-family:var(--f-display);font-weight:800;font-size:clamp(15px,1.3vw,18px);text-transform:uppercase;letter-spacing:.06em;
+  color:#fff;background:var(--lilac-2);padding:7px 16px;border-radius:12px;transform:rotate(-2.5deg);margin:18px 0 22px}
+.disc-icon{width:clamp(64px,6.5vw,92px);height:auto;display:block;margin:22px 0 12px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transform:rotate(-6deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.disc-icon:hover{transform:rotate(4deg) scale(1.06)}
+.hero .bio{color:var(--muted)}
+.btn{font-weight:700;padding:13px 24px}
+.btn:hover{transform:translateY(-2px)!important}
+.print{border-radius:16px!important;padding:8px 8px 34px!important;border:1px solid var(--line)}
+.print img,.print .pimg{border-radius:10px}
+.print::before{display:none}
+.print figcaption{font-family:var(--f-display)!important;font-weight:700;font-size:15px!important;left:14px!important}
+.hand-note{font-family:var(--f-display)!important;font-weight:600}
+
+/* cinta de palabras */
+.marquee{background:var(--lilac-2)!important;border:0!important;color:#fff}
+.mq{font-weight:800!important;letter-spacing:-.01em}
+.mq i{color:color-mix(in srgb,var(--lilac) 40%,#fff)!important}
+
+/* filtros */
+.bar{border-bottom:1px solid var(--line)!important}
+.search,.sort{border-radius:999px}
+.chip[aria-pressed="true"]{box-shadow:0 6px 14px -8px var(--lilac)}
+.count{font-family:var(--f-body)!important;font-weight:600}
+.turno{font-weight:800}
+
+/* letras y tarjetas */
+.lt span{font-family:var(--f-display)!important;font-weight:900!important;color:var(--lilac)!important;opacity:.9}
+.card{border-radius:22px!important;padding:8px 8px 0!important;transform:none!important;border:1px solid var(--line);
+  box-shadow:0 22px 40px -32px rgba(15,25,15,.5)!important}
+.card::before{display:none!important}
+.card:hover,.card:focus-visible{transform:translateY(-6px)!important;box-shadow:0 30px 46px -28px color-mix(in srgb,var(--lilac) 70%,#000),0 0 0 2px var(--lilac)!important}
+.ph{border-radius:15px!important}
+.cap{padding:13px 8px 15px!important}
+.cap h3{font-weight:700!important;letter-spacing:-.01em}
+.cap p{font-weight:500!important;color:var(--muted)!important}
+.badge{font-family:var(--f-body)!important;font-weight:700;font-size:11px!important;border-radius:999px!important;padding:4px 10px!important;transform:none!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)!important}
+
+/* detalle */
+.stage{border-radius:18px}
+.top h2{font-weight:900;letter-spacing:-.03em}
+
+/* modo oscuro: ajustes del estilo nuevo */
+html[data-theme=dark] .topbar .brand-logo{filter:none}
+html[data-theme=dark] .topbar .theme-dot{background:var(--paper)}
+html[data-theme=dark] .topbar .theme-dot::after{background:#eee;box-shadow:inset -5px -2px 0 0 var(--lilac)}
+html[data-theme=dark] .px{background:color-mix(in srgb,var(--lilac) 18%,var(--bg));border-color:color-mix(in srgb,var(--lilac) 35%,var(--bg))}
+html[data-theme=dark] .marquee{background:color-mix(in srgb,var(--lilac) 35%,#111)!important}
+
+@media (max-width:620px){.card{border-radius:16px!important;padding:5px 5px 0!important}.ph{border-radius:11px!important}.cap{padding:9px 5px 11px!important}.hero .where{font-size:14px}}
+html[data-theme=dark] .hero .where{background:var(--lilac)}
