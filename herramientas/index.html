@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Subir un mes al portfolio · TUMO Chacarita</title>
+<style>
+@font-face{font-family:"Maax";src:url(../fonts/Maax-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Maax";src:url(../fonts/Maax-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Maax";src:url(../fonts/Maax-Black.woff2) format("woff2");font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.6 "Maax",system-ui,sans-serif;background:#f2f2f2;color:#111;padding:48px max(18px,5vw) 80px}
+main{max-width:760px;margin:0 auto}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5EB656}
+h1{font-weight:900;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:-.03em;margin:8px 0 14px}
+.lead{color:#3c4a3d;font-size:19px;margin-bottom:34px}
+.card{background:#fff;border-radius:24px;padding:26px 28px;margin:18px 0;border:1px solid #e6e9e5;box-shadow:0 20px 40px -34px rgba(0,0,0,.4)}
+.card h2{font-weight:900;font-size:24px;letter-spacing:-.02em;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:#2C4C29;color:#fff;display:grid;place-items:center;font-size:16px}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#eaf6e8;color:#2C4C29;margin-left:auto}
+ol,ul{padding-left:22px;margin-top:10px}li{margin:6px 0}
+b{font-weight:700}code{background:#f0f2ef;padding:1px 7px;border-radius:6px;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin:14px 0 4px;padding:14px 22px;border-radius:999px;background:#5EB656;color:#fff;font-weight:700;text-decoration:none;cursor:grab;box-shadow:0 10px 20px -10px #2C4C29}
+.btn:active{cursor:grabbing}
+.note{font-size:15px;color:#5d6b5f;margin-top:8px}
+a{color:#2C4C29}
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">Portfolio · herramientas</span>
+  <h1>Subir los trabajos de un mes</h1>
+  <p class="lead">A fin de mes, un clic en TUMO 360 baja los trabajos finales de todos los chicos de todas las disciplinas y arma una vista previa. Cuando la revisan y está bien, se publica con otro clic.</p>
+
+  <section class="card">
+    <h2><span class="n">1</span>Instalar el botón <span class="tag">una sola vez</span></h2>
+    <p>Arrastrá este botón verde a la barra de marcadores de Chrome (si no la ves, apretá <code>Ctrl + Shift + B</code>):</p>
+    <a class="btn" id="bm" href="#" onclick="alert('No lo toques acá: arrastralo a la barra de marcadores. Después lo usás estando en TUMO 360.');return false">⬆ Exportar mes al portfolio</a>
+    <p class="note">Si en otra compu no podés arrastrarlo: creá un marcador nuevo, ponele de nombre “Exportar mes” y en la dirección pegá el texto del cuadro de abajo.</p>
+    <textarea id="bmtxt" readonly style="width:100%;margin-top:8px;font:13px monospace;padding:8px;border-radius:10px;border:1px solid #ddd;height:60px"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>Crear la clave de GitHub <span class="tag">una sola vez</span></h2>
+    <p>Es lo que le da permiso al botón para subir los archivos al repositorio del portfolio.</p>
+    <ol>
+      <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com → Settings → Fine-grained tokens → Generate new token</a> con la cuenta dueña del repositorio.</li>
+      <li><b>Token name:</b> <code>Portfolio TUMO</code>. <b>Expiration:</b> elegí 1 año (cuando venza, se crea otra igual).</li>
+      <li><b>Repository access:</b> <i>Only select repositories</i> → <code>familydaytumochacarita</code>.</li>
+      <li><b>Permissions → Repository permissions:</b> en <b>Contents</b> elegí <i>Read and write</i>, y en <b>Actions</b> también <i>Read and write</i>.</li>
+      <li>Tocá <b>Generate token</b> y copiá la clave (empieza con <code>github_pat_</code>). La primera vez que uses el botón te la va a pedir; queda guardada solo en ese navegador.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>A fin de mes: exportar</h2>
+    <ol>
+      <li>Entrá a TUMO 360 y abrí <b>Event graph</b> (el calendario de eventos).</li>
+      <li>Arriba a la izquierda elegí el mes que terminó.</li>
+      <li>Tocá el marcador <b>Exportar mes al portfolio</b> y confirmá el mes.</li>
+      <li>Dejá la pestaña abierta hasta que diga <b>¡Listo!</b> (puede tardar un rato: baja los archivos de todos los chicos).</li>
+    </ol>
+    <p class="note">Solo se toman los chicos que están como <b>Completed</b> en cada evento. Si a alguien le faltaba cambiar el estado, se cambia en TUMO 360 y se vuelve a exportar: el mes se rearma de cero.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>Revisar y publicar</h2>
+    <ol>
+      <li>Entrá a <a href="https://github.com/thcxmin93/familydaytumochacarita/actions" target="_blank">GitHub → Actions</a>. Vas a ver <b>Armar mes nuevo</b> trabajando (tarda entre 15 y 40 minutos).</li>
+      <li>Cuando termine, abrilo: arriba aparece el resumen (cuántos chicos por disciplina) y el <b>link de la vista previa</b>.</li>
+      <li>Revisá la vista previa. Si algo no va, avisá antes de publicar.</li>
+      <li>Para publicar: en Actions tocá <b>Publicar mes</b> → <b>Run workflow</b>, escribí el mes (por ejemplo <code>2026-11</code>) y confirmá. En unos minutos aparece en la página con su mes en el selector.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">!</span>Qué toma de cada disciplina</h2>
+    <ul>
+      <li><b>Dibujo y Fotografía:</b> las imágenes (Fotografía hasta 12 por chico).</li>
+      <li><b>Cine:</b> los videos. Si varios chicos subieron el mismo corto, queda uno solo con todos los nombres.</li>
+      <li><b>Música:</b> los audios.</li>
+      <li><b>Videojuegos e IA generativa:</b> videos e imágenes; en Videojuegos, si alguien agregó un link de itch.io, aparece el botón para jugar.</li>
+      <li><b>Programación:</b> GIFs y videos de las animaciones, y los archivos de código.</li>
+      <li><b>Modelado 3D:</b> los renders (imágenes). El modelo 3D aparece solo si subieron un <code>OBJ</code>, <code>FBX</code> o <code>GLB</code>; los archivos de Maya (<code>.mb</code>) no se pueden convertir solos.</li>
+    </ul>
+  </section>
+</main>
+<script>
+const code="javascript:(function(){var s=document.createElement('script');s.src='"+location.origin+"/herramientas/exportar.js?'+Date.now();document.body.appendChild(s)})()";
+document.getElementById('bm').href=code; document.getElementById('bmtxt').value=code;
+</script>
+</body>
+</html>

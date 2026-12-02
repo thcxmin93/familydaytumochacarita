@@ -1,0 +1,155 @@
+/* Exportar el mes desde TUMO 360 al portfolio.
+   Se usa desde el botón (marcador) estando en 360.ba.tumo.world/event-graph con el mes elegido.
+   1. Lee todos los eventos del mes (cada taller y horario).
+   2. Para cada chico con archivos subidos, los baja.
+   3. Los sube al repositorio de GitHub (sin crear una rama, así no se publica nada)
+      y arranca el proceso automático, que arma la vista previa del mes. */
+(async function () {
+  'use strict';
+  if (window.__exportando) return alert('La exportación ya está corriendo en esta pestaña.');
+  const REPO = 'thcxmin93/familydaytumochacarita';
+  const API = 'https://api.github.com/repos/' + REPO;
+  const PARTE = 40 * 1024 * 1024; // tamaño de cada paquete que se sube
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const MON = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, Jul:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
+  const DISC = { '#747b35':'modelado', '#9f306e':'dibujo', '#f1592b':'cine', '#8dc641':'videojuegos', '#722772':'musica', '#1baebe':'fotografia', '#a2a475':'programacion' };
+
+  if (!/360\.ba\.tumo\.world$/.test(location.hostname) || !/event-graph/.test(location.pathname))
+    return alert('Abrí TUMO 360 en "Event graph" (el calendario de eventos) con el mes que querés exportar, y tocá el botón de nuevo.');
+
+  // ---------- panel ----------
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;z-index:99999;right:20px;bottom:20px;width:380px;max-height:70vh;overflow:auto;background:#fff;color:#111;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);font:14px/1.45 system-ui,sans-serif;padding:18px 20px;border-top:6px solid #5EB656';
+  box.innerHTML = '<b style="font-size:17px">Exportar al portfolio</b><div id="__exst" style="margin-top:8px"></div><div style="height:8px;background:#eee;border-radius:9px;margin:12px 0;overflow:hidden"><i id="__exbar" style="display:block;height:100%;width:0;background:#5EB656;transition:width .3s"></i></div><div id="__exlog" style="font-size:12px;color:#555;white-space:pre-wrap"></div>';
+  document.body.appendChild(box);
+  const st = t => (box.querySelector('#__exst').textContent = t);
+  const bar = p => (box.querySelector('#__exbar').style.width = Math.round(p * 100) + '%');
+  const log = t => { const l = box.querySelector('#__exlog'); l.textContent += t + '\n'; };
+  const close = () => { const b = document.createElement('button'); b.textContent = 'Cerrar'; b.style.cssText = 'margin-top:12px;padding:8px 16px;border-radius:99px;border:0;background:#2C4C29;color:#fff;cursor:pointer'; b.onclick = () => box.remove(); box.appendChild(b); };
+
+  // ---------- eventos del mes ----------
+  const ev = {};
+  document.querySelectorAll('[data-event-id]').forEach(e => {
+    const id = e.dataset.eventId;
+    let col = (e.dataset.skillColor || '').trim();
+    const k = col.startsWith('[') ? 'ia' : DISC[col.toLowerCase()];
+    if (!k) return;
+    const d = e.dataset.eventScheduleSessionDate || ''; // "Mon 08:30, Oct 5, 2026"
+    const m = d.match(/^(\w{3} \d{2}:\d{2}), (\w{3}) (\d+), (\d{4})/);
+    if (!ev[id]) ev[id] = { id, k, slots: new Set(), fechas: [] };
+    if (m) { ev[id].slots.add(m[1]); ev[id].fechas.push(new Date(+m[4], MON[m[2]], +m[3])); }
+  });
+  const eventos = Object.values(ev);
+  if (!eventos.length) { st('No encontré eventos en esta página. ¿Elegiste el mes arriba a la izquierda?'); close(); return; }
+  const primera = new Date(Math.min(...eventos.flatMap(e => e.fechas)));
+  // el mes del taller es el mes en el que cae la mayoría de las clases
+  const cuenta = {};
+  eventos.forEach(e => e.fechas.forEach(f => { const c = f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0'); cuenta[c] = (cuenta[c] || 0) + 1; }));
+  const mesId = Object.entries(cuenta).sort((a, b) => b[1] - a[1])[0][0];
+  const [anio, mm] = mesId.split('-').map(Number);
+  const mesNombre = MESES[mm - 1];
+
+  if (!confirm(`Vas a exportar los trabajos de ${mesNombre.toUpperCase()} ${anio} (${eventos.length} eventos).\n\nSe van a bajar los archivos de todos los chicos y se arma una vista previa para revisar. No se publica nada hasta que lo aprueben.\n\n¿Seguimos?`)) { box.remove(); return; }
+
+  // ---------- clave de GitHub (se guarda solo en este navegador) ----------
+  let token = localStorage.getItem('portfolio_gh_token');
+  const gh = async (path, opt = {}) => {
+    const r = await fetch(API + path, { ...opt, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+    if (r.status === 401) { localStorage.removeItem('portfolio_gh_token'); throw new Error('La clave de GitHub no sirve o venció. Tocá el botón de nuevo y pegá una nueva.'); }
+    if (!r.ok && r.status !== 422) throw new Error('GitHub respondió ' + r.status + ': ' + (await r.text()).slice(0, 200));
+    return r.status === 204 ? null : r.json();
+  };
+  if (!token) {
+    token = (prompt('Pegá la clave de GitHub del portfolio (está en la página de instrucciones). Se guarda solo en este navegador.') || '').trim();
+    if (!token) { box.remove(); return; }
+    localStorage.setItem('portfolio_gh_token', token);
+  }
+  window.__exportando = true;
+  window.addEventListener('beforeunload', e => { if (window.__exportando) { e.preventDefault(); e.returnValue = ''; } });
+
+  try {
+    st('Probando la clave de GitHub…');
+    await gh('');
+
+    // ---------- inventario ----------
+    const inv = [];
+    let i = 0;
+    for (const e of eventos) {
+      i++; st(`Leyendo eventos (${i}/${eventos.length})…`); bar(i / eventos.length * 0.15);
+      const html = await (await fetch('/event/media?id=' + e.id)).text();
+      const d = new DOMParser().parseFromString(html, 'text/html');
+      const users = [];
+      for (const tr of d.querySelectorAll('tr.user-row[data-id]')) {
+        const name = (tr.querySelector('.user-name') || {}).textContent || '';
+        const status = (tr.dataset.status || '').replace(/^s-/, '');
+        users.push({ name: name.trim(), status, uid: tr.dataset.id, subido: tr.dataset.upload === 'uploaded', files: [] });
+      }
+      inv.push({ k: e.k, slots: [...e.slots].sort((a, b) => a.localeCompare(b)).join('/'), event: e.id, users });
+    }
+
+    // lista de archivos de cada chico (de a uno: TUMO 360 no deja pedir varios a la vez)
+    const conArchivos = inv.flatMap(e => e.users.filter(u => u.subido).map(u => [e, u]));
+    i = 0;
+    for (const [e, u] of conArchivos) {
+      i++; st(`Buscando archivos (${i}/${conArchivos.length})…`); bar(0.15 + i / conArchivos.length * 0.15);
+      const html = await (await fetch(`/event/get-user-media?eventId=${e.event}&userId=${u.uid}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })).text();
+      const d = new DOMParser().parseFromString(html, 'text/html');
+      d.querySelectorAll('a.mg-thumbnail[data-src]').forEach(a => {
+        const fid = (a.dataset.src.match(/id=([0-9a-f]+)/) || [])[1];
+        if (fid) u.files.push({ name: a.dataset.title || a.textContent.trim(), type: a.dataset.type || '', id: fid });
+      });
+      // links que agregaron (por ejemplo itch.io)
+      d.querySelectorAll('.files-table a[href^="http"], .links-table a[href^="http"]').forEach(a => u.files.push({ name: a.textContent.trim() || a.href, type: 'link', url: a.href }));
+    }
+
+    // ---------- bajar y empaquetar ----------
+    const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id).map(f => [e, u, f])));
+    let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0;
+    const partes = [];
+    const subirParte = async (final) => {
+      while (tam >= PARTE || (final && tam > 0)) {
+        const todo = new Blob(parte); const corte = Math.min(PARTE, todo.size);
+        const trozo = todo.slice(0, corte), resto = todo.slice(corte);
+        st(`Subiendo paquete ${nParte + 1}…`);
+        const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(trozo); });
+        const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+        partes.push({ path: `crudo/${mesId}/parte-${String(nParte).padStart(3, '0')}.bin`, sha: blob.sha });
+        nParte++; parte = resto.size ? [resto] : []; tam = resto.size;
+      }
+    };
+    i = 0;
+    for (const [e, u, f] of todos) {
+      i++; st(`Bajando archivos (${i}/${todos.length})…`); bar(0.3 + i / todos.length * 0.65);
+      try {
+        const r = await fetch('/file/get?id=' + f.id);
+        if (!r.ok) throw new Error(r.status);
+        const b = await r.blob();
+        if (b.size > 400 * 1024 * 1024) { log('· muy pesado, lo salteo: ' + u.name + ' / ' + f.name); continue; }
+        f.offset = offset; f.size = b.size; offset += b.size; subidos++;
+        parte.push(b); tam += b.size;
+        if (tam >= PARTE) await subirParte(false);
+      } catch (err) { log('· no se pudo bajar: ' + u.name + ' / ' + f.name); }
+    }
+    await subirParte(true);
+
+    // ---------- guardar en GitHub y arrancar el proceso ----------
+    st('Guardando en GitHub…'); bar(0.97);
+    const inventario = { mes: mesId, nombre: mesNombre, anio, partes: partes.length, parte_bytes: PARTE, exportado: new Date().toISOString(), eventos: inv };
+    const invB = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: JSON.stringify(inventario), encoding: 'utf-8' }) });
+    const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ tree: [...partes, { path: `crudo/${mesId}/inventario.json`, sha: invB.sha }].map(p => ({ path: p.path, mode: '100644', type: 'blob', sha: p.sha })) }) });
+    const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Exportación de TUMO 360: ' + mesNombre + ' ' + anio, tree: tree.sha, parents: [] }) });
+    const ref = 'refs/crudo/' + mesId;
+    const ex = await fetch(API + '/git/' + ref, { headers: { Authorization: 'Bearer ' + token } });
+    if (ex.ok) await gh('/git/' + ref, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: true }) });
+    else await gh('/git/refs', { method: 'POST', body: JSON.stringify({ ref, sha: commit.sha }) });
+    await gh('/actions/workflows/mes.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { mes: mesId } }) });
+
+    bar(1);
+    st(`¡Listo! Se subieron ${subidos} archivos de ${mesNombre} ${anio}.`);
+    log('\nAhora el proceso automático arma la vista previa (tarda entre 15 y 40 minutos).\nCuando termine, el link para revisarla aparece en:\ngithub.com/' + REPO + '/actions');
+  } catch (err) {
+    st('Se cortó: ' + err.message);
+  } finally {
+    window.__exportando = false; close();
+  }
+})();

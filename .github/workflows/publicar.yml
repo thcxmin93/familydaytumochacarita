@@ -1,0 +1,28 @@
+# Publica un mes ya revisado: pasa la rama de vista previa a la página principal.
+name: Publicar mes
+on:
+  workflow_dispatch:
+    inputs:
+      mes:
+        description: 'Mes a publicar (por ejemplo 2026-11)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publicar
+        run: |
+          MES=${{ github.event.inputs.mes }}
+          git config user.name "Portfolio TUMO Chacarita"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin "mes-$MES"
+          git merge --no-ff -X theirs "origin/mes-$MES" -m "Publicar trabajos de $MES"
+          git push origin main
+          git push origin --delete "mes-$MES"
+          echo "Publicado: https://familydaytumochacarita.pages.dev/?mes=$MES" >> "$GITHUB_STEP_SUMMARY"
