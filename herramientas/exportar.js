@@ -110,7 +110,8 @@
     const SIRVE = { dibujo: IMG, fotografia: IMG, cine: VID, musica: AUD, videojuegos: VID, ia: IMG + ' ' + VID,
       programacion: 'gif mp4 mov webm js html css py txt', modelado: IMG + ' obj fbx glb gltf' };
     const sirve = (k, n) => (SIRVE[k] || '').split(' ').includes((n.split('.').pop() || '').toLowerCase());
-    const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])));
+    const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])))
+      .sort((a, b) => (a[0].k === 'cine') - (b[0].k === 'cine'));   // Cine al final: son los más pesados y los que más fallan
     let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve();
     const partes = [];
     // separa lo bajado en paquetes de 40 MB y los va subiendo a GitHub en segundo plano
