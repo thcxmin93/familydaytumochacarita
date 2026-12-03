@@ -110,17 +110,20 @@
       programacion: 'gif mp4 mov webm js html css py txt', modelado: IMG + ' obj fbx glb gltf' };
     const sirve = (k, n) => (SIRVE[k] || '').split(' ').includes((n.split('.').pop() || '').toLowerCase());
     const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])));
-    let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0;
+    let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve();
     const partes = [];
-    const subirParte = async (final) => {
+    // separa lo bajado en paquetes de 40 MB y los va subiendo a GitHub en segundo plano
+    const subir = async (trozo, idx) => {
+      const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(trozo); });
+      const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+      partes[idx] = { path: `crudo/${mesId}/parte-${String(idx).padStart(3, '0')}.bin`, sha: blob.sha };
+    };
+    const cortar = (final) => {
       while (tam >= PARTE || (final && tam > 0)) {
         const todo = new Blob(parte); const corte = Math.min(PARTE, todo.size);
-        const trozo = todo.slice(0, corte), resto = todo.slice(corte);
-        st(`Subiendo paquete ${nParte + 1}…`);
-        const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(trozo); });
-        const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
-        partes.push({ path: `crudo/${mesId}/parte-${String(nParte).padStart(3, '0')}.bin`, sha: blob.sha });
-        nParte++; parte = resto.size ? [resto] : []; tam = resto.size;
+        const trozo = todo.slice(0, corte), resto = todo.slice(corte), idx = nParte++;
+        parte = resto.size ? [resto] : []; tam = resto.size;
+        cola = cola.then(() => subir(trozo, idx));
       }
     };
     i = 0;
@@ -133,10 +136,12 @@
         if (b.size > 400 * 1024 * 1024) { log('· muy pesado, lo salteo: ' + u.name + ' / ' + f.name); continue; }
         f.offset = offset; f.size = b.size; offset += b.size; subidos++;
         parte.push(b); tam += b.size;
-        if (tam >= PARTE) await subirParte(false);
+        // la subida a GitHub sigue en segundo plano mientras se baja lo próximo
+        if (tam >= PARTE) cortar(false);
+        if (i % 25 === 0) await cola;   // no acumular demasiado en memoria
       } catch (err) { log('· no se pudo bajar: ' + u.name + ' / ' + f.name); }
     }
-    await subirParte(true);
+    cortar(true); st('Terminando de subir a GitHub…'); await cola;
 
     // ---------- guardar en GitHub y arrancar el proceso ----------
     st('Guardando en GitHub…'); bar(0.97);
