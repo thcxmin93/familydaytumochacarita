@@ -88,7 +88,8 @@
     }
 
     // lista de archivos de cada chico (de a uno: TUMO 360 no deja pedir varios a la vez)
-    const conArchivos = inv.flatMap(e => e.users.filter(u => u.subido).map(u => [e, u]));
+    // solo los que terminaron el taller (Completed): son los únicos que se muestran en la página
+    const conArchivos = inv.flatMap(e => e.users.filter(u => u.subido && u.status === 'completed').map(u => [e, u]));
     i = 0;
     for (const [e, u] of conArchivos) {
       i++; st(`Buscando archivos (${i}/${conArchivos.length})…`); bar(0.15 + i / conArchivos.length * 0.15);
