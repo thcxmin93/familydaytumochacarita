@@ -53,8 +53,21 @@
 
   // ---------- clave de GitHub (se guarda solo en este navegador) ----------
   let token = localStorage.getItem('portfolio_gh_token');
+  const espera = ms => new Promise(r => setTimeout(r, ms));
   const gh = async (path, opt = {}) => {
-    const r = await fetch(API + path, { ...opt, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+    // si internet o GitHub fallan un momento, se reintenta (hasta ~5 minutos) en vez de cortar todo
+    let r;
+    for (let intento = 0; ; intento++) {
+      try {
+        r = await fetch(API + path, { ...opt, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+        if ((r.status >= 500 || r.status === 403 || r.status === 429) && intento < 8) throw new Error('GitHub ' + r.status);
+        break;
+      } catch (err) {
+        if (intento >= 8) throw err;
+        log('· GitHub no respondió, reintento en ' + Math.min(60, 5 * 2 ** intento) + ' s…');
+        await espera(Math.min(60, 5 * 2 ** intento) * 1000);
+      }
+    }
     if (r.status === 401) { localStorage.removeItem('portfolio_gh_token'); throw new Error('La clave de GitHub no sirve o venció. Tocá el botón de nuevo y pegá una nueva.'); }
     if (!r.ok && r.status !== 422) throw new Error('GitHub respondió ' + r.status + ': ' + (await r.text()).slice(0, 200));
     return r.status === 204 ? null : r.json();
@@ -71,10 +84,16 @@
     st('Probando la clave de GitHub…');
     await gh('');
 
+    // ---------- retomar una exportación cortada ----------
+    const CLAVE = 'portfolio_export_' + mesId;
+    let guardado = null;
+    try { guardado = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
+    if (guardado && !confirm(`Hay una exportación de ${mesNombre} que se cortó (${guardado.partes.length} paquetes ya subidos).\n\nAceptar: seguir desde donde quedó.\nCancelar: empezar de cero.`)) guardado = null;
+
     // ---------- inventario ----------
-    const inv = [];
+    const inv = guardado ? guardado.inv : [];
     let i = 0;
-    for (const e of eventos) {
+    if (!guardado) for (const e of eventos) {
       i++; st(`Leyendo eventos (${i}/${eventos.length})…`); bar(i / eventos.length * 0.15);
       const html = await (await fetch('/event/media?id=' + e.id)).text();
       const d = new DOMParser().parseFromString(html, 'text/html');
@@ -89,7 +108,7 @@
 
     // lista de archivos de cada chico (de a uno: TUMO 360 no deja pedir varios a la vez)
     // solo los que terminaron el taller (Completed): son los únicos que se muestran en la página
-    const conArchivos = inv.flatMap(e => e.users.filter(u => u.subido && u.status === 'completed').map(u => [e, u]));
+    const conArchivos = guardado ? [] : inv.flatMap(e => e.users.filter(u => u.subido && u.status === 'completed').map(u => [e, u]));
     i = 0;
     for (const [e, u] of conArchivos) {
       i++; st(`Buscando archivos (${i}/${conArchivos.length})…`); bar(0.15 + i / conArchivos.length * 0.15);
@@ -113,12 +132,19 @@
     const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])))
       .sort((a, b) => (a[0].k === 'cine') - (b[0].k === 'cine'));   // Cine al final: son los más pesados y los que más fallan
     let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve();
-    const partes = [];
+    const partes = guardado ? guardado.partes : [];
+    if (guardado) {
+      // lo que ya quedó entero en los paquetes subidos no se vuelve a bajar
+      nParte = partes.length; offset = nParte * PARTE;
+      todos.forEach(([e, u, f]) => { if (f.offset !== undefined && f.offset + f.size <= offset) subidos++; else { delete f.offset; delete f.size; } });
+    }
+    const guardar = (idx) => { try { localStorage.setItem(CLAVE, JSON.stringify({ inv, partes: partes.slice(0, idx + 1) })); } catch (e) {} };
     // separa lo bajado en paquetes de 40 MB y los va subiendo a GitHub en segundo plano
     const subir = async (trozo, idx) => {
       const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(trozo); });
       const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
       partes[idx] = { path: `crudo/${mesId}/parte-${String(idx).padStart(3, '0')}.bin`, sha: blob.sha };
+      guardar(idx);
     };
     const cortar = (final) => {
       while (tam >= PARTE || (final && tam > 0)) {
@@ -131,6 +157,9 @@
     i = 0;
     for (const [e, u, f] of todos) {
       i++; st(`Bajando archivos (${i}/${todos.length})…`); bar(0.3 + i / todos.length * 0.65);
+      if (f.offset !== undefined) continue;   // ya estaba subido (exportación retomada)
+      let ok = false;
+      for (let intento = 1; intento <= 3 && !ok; intento++) {
       try {
         // se baja mostrando cuánto lleva; si se queda trabado más de 90 segundos, se saltea
         const ctl = new AbortController();
@@ -140,7 +169,7 @@
         const total = +r.headers.get('content-length') || 0;
         // Cine: si otro chico del mismo grupo ya subió el mismo corto (mismo tamaño), no se baja de nuevo
         const igual = e.k === 'cine' && total && e.users.flatMap(x => x.files).find(g => g !== f && g.size === total && g.offset !== undefined);
-        if (igual) { ctl.abort(); clearTimeout(quieto); f.offset = igual.offset; f.size = igual.size; subidos++; continue; }
+        if (igual) { ctl.abort(); clearTimeout(quieto); f.offset = igual.offset; f.size = igual.size; subidos++; throw { igual: true }; }
         const rd = r.body.getReader(), trozos = [];
         let lleva = 0;
         for (;;) {
@@ -148,18 +177,23 @@
           if (done) break;
           trozos.push(value); lleva += value.length;
           clearTimeout(quieto); quieto = setTimeout(() => ctl.abort(), 90000);
-          if (lleva > 400 * 1024 * 1024) { ctl.abort(); throw new Error('muy pesado'); }
+          if (lleva > 2000 * 1024 * 1024) { ctl.abort(); throw new Error('muy pesado'); }
           st(`Bajando archivos (${i}/${todos.length})… ${f.name.slice(0, 30)} · ${Math.round(lleva / 1048576)}${total ? ' de ' + Math.round(total / 1048576) : ''} MB`);
         }
         clearTimeout(quieto);
         const b = new Blob(trozos);
-        if (b.size > 400 * 1024 * 1024) { log('· muy pesado, lo salteo: ' + u.name + ' / ' + f.name); continue; }
         f.offset = offset; f.size = b.size; offset += b.size; subidos++;
         parte.push(b); tam += b.size;
         // la subida a GitHub sigue en segundo plano mientras se baja lo próximo
         if (tam >= PARTE) cortar(false);
         if (i % 25 === 0) await cola;   // no acumular demasiado en memoria
-      } catch (err) { log('· no se pudo bajar' + (err.name === 'AbortError' ? ' (se trabó)' : err.message === 'muy pesado' ? ' (muy pesado)' : '') + ': ' + u.name + ' / ' + f.name); }
+        ok = true;
+      } catch (err) {
+        if (err && err.igual) { ok = true; break; }
+        if (err.message === 'muy pesado' || intento === 3) { log('· no se pudo bajar' + (err.name === 'AbortError' ? ' (se trabó)' : err.message === 'muy pesado' ? ' (pesa más de 2 GB)' : '') + ': ' + u.name + ' / ' + f.name); break; }
+        await espera(3000 * intento);
+      }
+      }
     }
     cortar(true); st('Terminando de subir a GitHub…'); await cola;
 
@@ -175,11 +209,12 @@
     else await gh('/git/refs', { method: 'POST', body: JSON.stringify({ ref, sha: commit.sha }) });
     await gh('/actions/workflows/mes.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { mes: mesId } }) });
 
+    localStorage.removeItem(CLAVE);
     bar(1);
     st(`¡Listo! Se subieron ${subidos} archivos de ${mesNombre} ${anio}.`);
     log('\nAhora el proceso automático arma la vista previa (tarda entre 15 y 40 minutos).\nCuando termine, el link para revisarla aparece en:\ngithub.com/' + REPO + '/actions');
   } catch (err) {
-    st('Se cortó: ' + err.message);
+    st('Se cortó: ' + err.message + '. Lo que ya se subió queda guardado: tocá el botón de nuevo para seguir desde ahí.');
   } finally {
     window.__exportando = false; close();
   }
