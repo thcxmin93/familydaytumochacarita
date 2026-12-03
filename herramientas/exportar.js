@@ -136,7 +136,11 @@
         let quieto = setTimeout(() => ctl.abort(), 90000);
         const r = await fetch('/file/get?id=' + f.id, { signal: ctl.signal });
         if (!r.ok) throw new Error(r.status);
-        const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), trozos = [];
+        const total = +r.headers.get('content-length') || 0;
+        // Cine: si otro chico del mismo grupo ya subió el mismo corto (mismo tamaño), no se baja de nuevo
+        const igual = e.k === 'cine' && total && e.users.flatMap(x => x.files).find(g => g !== f && g.size === total && g.offset !== undefined);
+        if (igual) { ctl.abort(); clearTimeout(quieto); f.offset = igual.offset; f.size = igual.size; subidos++; continue; }
+        const rd = r.body.getReader(), trozos = [];
         let lleva = 0;
         for (;;) {
           const { done, value } = await rd.read();
