@@ -179,7 +179,28 @@ for KEY, eventos in por_disc.items():
     for a in alumnos:
         if a['id'] in cnt: cnt[a['id']] += 1; a['id'] += f"-{cnt[a['id']]}"
         else: cnt[a['id']] = 1
+    if KEY == 'cine':
+        # En Cine hay un corto por grupo. Si varios chicos del mismo horario subieron el mismo corto
+        # (aunque sea otra copia del archivo), queda una sola tarjeta con todos los nombres.
+        def dur(a):
+            try:
+                v = a['items'][0]['src']
+                out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                      os.path.join(SITE, (KEY + '/') + v)], capture_output=True, text=True).stdout
+                return float(out.strip())
+            except Exception: return None
+        unidos = []
+        for a in alumnos:
+            d = dur(a) if a.get('items') else None
+            par = next((b for b in unidos if d and b['_dur'] and b['group'] == a['group'] and abs(b['_dur'] - d) < 1.0), None)
+            if par:
+                par['_nombres'] += a.get('_nombres', [a['name']])
+                shutil.rmtree(os.path.join(base_fs, KEY, a['id']), ignore_errors=True)
+            else:
+                a['_dur'] = d; a.setdefault('_nombres', [a['name']]); unidos.append(a)
+        alumnos = unidos
     for a in alumnos:   # cortos hechos en grupo: un solo trabajo con todos los nombres
+        a.pop('_dur', None)
         ns = a.pop('_nombres', None)
         if ns and len(ns) > 1: a['name'] = ', '.join(ns[:-1]) + ' y ' + ns[-1]
     datafile = 'data.js' if KEY == 'modelado' else f'data_{KEY}.js'
