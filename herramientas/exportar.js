@@ -130,16 +130,30 @@
     for (const [e, u, f] of todos) {
       i++; st(`Bajando archivos (${i}/${todos.length})…`); bar(0.3 + i / todos.length * 0.65);
       try {
-        const r = await fetch('/file/get?id=' + f.id);
+        // se baja mostrando cuánto lleva; si se queda trabado más de 90 segundos, se saltea
+        const ctl = new AbortController();
+        let quieto = setTimeout(() => ctl.abort(), 90000);
+        const r = await fetch('/file/get?id=' + f.id, { signal: ctl.signal });
         if (!r.ok) throw new Error(r.status);
-        const b = await r.blob();
+        const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), trozos = [];
+        let lleva = 0;
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          trozos.push(value); lleva += value.length;
+          clearTimeout(quieto); quieto = setTimeout(() => ctl.abort(), 90000);
+          if (lleva > 400 * 1024 * 1024) { ctl.abort(); throw new Error('muy pesado'); }
+          st(`Bajando archivos (${i}/${todos.length})… ${f.name.slice(0, 30)} · ${Math.round(lleva / 1048576)}${total ? ' de ' + Math.round(total / 1048576) : ''} MB`);
+        }
+        clearTimeout(quieto);
+        const b = new Blob(trozos);
         if (b.size > 400 * 1024 * 1024) { log('· muy pesado, lo salteo: ' + u.name + ' / ' + f.name); continue; }
         f.offset = offset; f.size = b.size; offset += b.size; subidos++;
         parte.push(b); tam += b.size;
         // la subida a GitHub sigue en segundo plano mientras se baja lo próximo
         if (tam >= PARTE) cortar(false);
         if (i % 25 === 0) await cola;   // no acumular demasiado en memoria
-      } catch (err) { log('· no se pudo bajar: ' + u.name + ' / ' + f.name); }
+      } catch (err) { log('· no se pudo bajar' + (err.name === 'AbortError' ? ' (se trabó)' : err.message === 'muy pesado' ? ' (muy pesado)' : '') + ': ' + u.name + ' / ' + f.name); }
     }
     cortar(true); st('Terminando de subir a GitHub…'); await cola;
 
