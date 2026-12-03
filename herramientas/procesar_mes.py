@@ -146,7 +146,7 @@ for KEY, eventos in por_disc.items():
                             items.insert(0, {'k': 'loop', 'src': rel0 + f'{n:02d}.mp4', 'thumb': rel0 + f'{n:02d}_t.jpg', 't': 'animación'})
                     elif ext in COD and KEY == 'programacion':
                         items.append({'k': 'code', 't': f['name'], 'code': open(p, encoding='utf-8', errors='replace').read()[:20000]})
-                    elif ext in IMG and KEY != 'musica':
+                    elif ext in IMG and KEY not in ('musica', 'videojuegos'):
                         if KEY == 'fotografia' and len(items) >= 12: continue
                         img(p, os.path.join(carpeta, f'{n:02d}.jpg'), 1400 if KEY == 'fotografia' else 1800, 82)
                         img(p, os.path.join(carpeta, f'{n:02d}_t.jpg'), 640, 80)
