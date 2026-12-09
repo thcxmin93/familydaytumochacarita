@@ -327,7 +327,8 @@ DATA.forEach(a=>{ a.name=tc(a.name); if(Array.isArray(a.names)) a.names=a.names.
 { const _ts=new Set(DATA.map(a=>a.turno)); if(_ts.size<2){ const tb=document.getElementById('turnos'); if(tb) tb.style.display='none'; } }
 let state = { q:'', group:'Todos', sort:'nombre', turno:'mañana' };
 try { const t = localStorage.getItem('turnoAlumnos'); if (t === 'tarde' || t === 'mañana') state.turno = t; } catch(e){}
-const groupsOf = t => ['Todos', ...ORDER.filter(g => DATA.some(a => a.group === g && a.turno === t))];
+const ORDER_ALL = [...ORDER, ...new Set(DATA.map(a => a.group).filter(g => !ORDER.includes(g)))];   // horarios nuevos de otros meses también
+const groupsOf = t => ['Todos', ...ORDER_ALL.filter(g => DATA.some(a => a.group === g && a.turno === t))];
 try { state.sort = localStorage.getItem('sortAlumnos') || 'nombre'; } catch(e){}
 document.getElementById('sort').value = state.sort;
 
