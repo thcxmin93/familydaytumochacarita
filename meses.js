@@ -14,6 +14,8 @@ window.MESES=[
   var mes=M.filter(function(m){return m.id===q})[0]||porDefecto;
   window.MES=mes;
   window.MES_NOMBRE=mes.nombre+' '+mes.anio;
+  /* cambiar de mes sin recargar la página (lo usa el inicio) */
+  window.setMes=function(id){var x=M.filter(function(m){return m.id===id})[0];if(!x)return;mes=x;window.MES=x;window.MES_NOMBRE=x.nombre+' '+x.anio;};
   window.mesURL=function(href,id){id=id||mes.id;if(id===porDefecto.id)return href;return href+(href.indexOf('?')<0?'?':'&')+'mes='+id};
   /* carga los datos de la disciplina del mes elegido (se llama mientras se arma la página) */
   var DISC=(location.pathname.match(/\/(modelado|dibujo|cine|videojuegos|ia|musica|fotografia|programacion)(\.html|\/)/)||[])[1];

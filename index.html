@@ -138,6 +138,10 @@ html[data-theme=dark] footer{background:#0a0d0a}
 .months a[aria-selected="true"]{background:var(--green-2);border-color:var(--green-2);color:#fff}
 html[data-theme=dark] .months a{background:#181d18;border-color:#2b332b}
 html[data-theme=dark] .months a[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#0f130f}
+.grid{transition:opacity .22s ease,transform .22s ease}
+.grid.saliendo{opacity:0;transform:translateY(8px)}
+.grid.entrando .disc{animation:entra .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes entra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -185,16 +189,27 @@ const D=[
  {k:'programacion',n:'Programación',s:'Animaciones con código',c:'#8a8c55',href:'programacion/index.html'}
 ];
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-document.getElementById('months').innerHTML='<span>Mes</span>'+MESES.slice().reverse().map(m=>`<a role="tab" href="${mesURL('index.html',m.id)}" ${m.id===MES.id?'aria-selected="true"':''}>${m.nombre} <small>${m.anio}</small></a>`).join('');
+function pintar(){
+document.getElementById('months').innerHTML='<span>Mes</span>'+MESES.slice().reverse().map(m=>`<a role="tab" data-mes="${m.id}" href="${mesURL('index.html',m.id)}" ${m.id===MES.id?'aria-selected="true"':''}>${m.nombre} <small>${m.anio}</small></a>`).join('');
 document.getElementById('grid').innerHTML=D.map((d,i)=>{
   const prox=d.href&&MES.disciplinas.indexOf(d.k)<0;
   if(d.href)d={...d,href:mesURL(d.href)};
   const soon=!d.href;
-  return `<a class="disc ${d.cls||''} ${soon?'soon':''}" style="--c:${d.c}" href="${d.href||'#'}" ${/^http/.test(d.href||'')?'target="_top"':''} ${soon?'aria-disabled="true" onclick="return false"':''}>
+  return `<a class="disc ${d.cls||''} ${soon?'soon':''}" style="--c:${d.c};--i:${i}" href="${d.href||'#'}" ${/^http/.test(d.href||'')?'target="_top"':''} ${soon?'aria-disabled="true" onclick="return false"':''}>
     <div class="art"><span class="num">${String(i+1).padStart(2,'0')}</span>${soon||prox?'<span class="tag">próximamente</span>':''}${I(d.k)}</div>
     <div class="txt"><div><h2>${d.n}</h2><small>${d.s}</small></div><span class="go">${ARROW}</span></div></a>`;
 }).join('');
-document.getElementById('mosaic').innerHTML=D.map(d=>`<a href="${d.href}" title="${d.n}"><img src="icons/${d.k}.svg" alt="${d.n}"></a>`).join('');
+document.getElementById('mosaic').innerHTML=D.map(d=>`<a href="${mesURL(d.href)}" title="${d.n}"><img src="icons/${d.k}.svg" alt="${d.n}"></a>`).join('');
+}
+pintar();
+// cambiar de mes sin recargar: la página queda donde estaba y las tarjetas se renuevan con una transición
+document.getElementById('months').addEventListener('click',e=>{
+  const t=e.target.closest('a[data-mes]'); if(!t) return; e.preventDefault();
+  if(t.dataset.mes===MES.id) return;
+  setMes(t.dataset.mes); history.replaceState(null,'',mesURL('index.html'));
+  const g=document.getElementById('grid'); g.classList.add('saliendo');
+  setTimeout(()=>{ pintar(); g.classList.remove('saliendo'); g.classList.add('entrando'); setTimeout(()=>g.classList.remove('entrando'),700); },220);
+});
 
 // el panel es el punto de partida: el botón "atrás" no sale de la muestra
 try{
