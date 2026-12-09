@@ -1,54 +1,64 @@
-# Arma la vista previa de un mes nuevo con lo que exportó el botón de TUMO 360.
-# Lo arranca el botón solo; también se puede correr a mano desde la pestaña Actions.
+# Arma (o completa) la vista previa de un mes con lo que exportó el botón de TUMO 360.
+# El botón se usa de a una disciplina; cada vez se suma a la misma vista previa del mes.
 name: Armar mes nuevo
 on:
   workflow_dispatch:
     inputs:
       mes:
-        description: 'Mes a armar (por ejemplo 2026-11)'
+        description: 'Mes (por ejemplo 2026-11)'
         required: true
+      disciplina:
+        description: 'Disciplina exportada (vacío = exportación de todo el mes junto)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
   group: mes-${{ github.event.inputs.mes }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   armar:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      MES: ${{ github.event.inputs.mes }}
+      DISC: ${{ github.event.inputs.disciplina }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
+      - name: Partir de la vista previa del mes, si ya existe
+        run: |
+          if git fetch --depth=1 origin "mes-$MES"; then git checkout -B "mes-$MES" FETCH_HEAD; else git checkout -b "mes-$MES"; fi
       - name: Traer lo exportado de TUMO 360
         run: |
-          git fetch --depth=1 origin "refs/crudo/${{ github.event.inputs.mes }}:refs/crudo/tmp" || git fetch --depth=1 origin "refs/heads/crudo-${{ github.event.inputs.mes }}:refs/crudo/tmp"
+          REF="$MES"; [ -n "$DISC" ] && REF="$MES-$DISC"
+          echo "REF=$REF" >> "$GITHUB_ENV"
+          git fetch --depth=1 origin "refs/crudo/$REF:refs/crudo/tmp" || git fetch --depth=1 origin "refs/heads/crudo-$REF:refs/crudo/tmp"
           mkdir -p /tmp/crudo
-          git archive refs/crudo/tmp "crudo/${{ github.event.inputs.mes }}" | tar -x -C /tmp/crudo
-          ls -la /tmp/crudo/crudo/${{ github.event.inputs.mes }} | head
+          git archive refs/crudo/tmp "crudo/$MES" | tar -x -C /tmp/crudo
+          ls -la "/tmp/crudo/crudo/$MES" | head
       - name: Instalar programas
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          if grep -qiE '\.(obj|fbx|glb|gltf)"' /tmp/crudo/crudo/${{ github.event.inputs.mes }}/inventario.json; then sudo apt-get install -y -qq --no-install-recommends blender; fi
+          if grep -qiE '\.(obj|fbx|glb|gltf)"' "/tmp/crudo/crudo/$MES/inventario.json"; then sudo apt-get install -y -qq --no-install-recommends blender; fi
           pip install -q pillow
       - name: Achicar archivos y armar los datos
-        run: python3 herramientas/procesar_mes.py "/tmp/crudo/crudo/${{ github.event.inputs.mes }}" .
+        run: python3 herramientas/procesar_mes.py "/tmp/crudo/crudo/$MES" .
       - name: Guardar en la rama de vista previa
         run: |
-          MES=${{ github.event.inputs.mes }}
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "### Vista previa" >> "$GITHUB_STEP_SUMMARY"
           echo "En unos minutos va a estar en **https://mes-$MES.familydaytumochacarita.pages.dev/?mes=$MES**" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Si está todo bien, publicalo con **Actions → Publicar mes → Run workflow** (poniendo $MES)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Cuando estén todas las disciplinas y esté todo bien, publicalo con **Actions → Publicar mes → Run workflow** (poniendo $MES)." >> "$GITHUB_STEP_SUMMARY"
           rm resumen.md
           git config user.name "Portfolio TUMO Chacarita"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -b "mes-$MES"
           git add -A
-          git commit -q -m "Trabajos de $MES (desde TUMO 360)"
-          git push -f origin "mes-$MES"
-          git push origin --delete "refs/crudo/$MES" || git push origin --delete "crudo-$MES" || true
+          git commit -q -m "Trabajos de $MES${DISC:+ ($DISC)} (desde TUMO 360)" || echo "sin cambios"
+          git push origin "mes-$MES"
+          git push origin --delete "refs/crudo/$REF" || git push origin --delete "crudo-$REF" || true

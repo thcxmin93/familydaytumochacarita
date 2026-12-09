@@ -49,7 +49,19 @@
   const [anio, mm] = mesId.split('-').map(Number);
   const mesNombre = MESES[mm - 1];
 
-  if (!confirm(`Vas a exportar los trabajos de ${mesNombre.toUpperCase()} ${anio} (${eventos.length} eventos).\n\nSe van a bajar los archivos de todos los chicos y se arma una vista previa para revisar. No se publica nada hasta que lo aprueben.\n\n¿Seguimos?`)) { box.remove(); return; }
+  // de a una disciplina, de la más liviana a la más pesada
+  const ORDEN = [['programacion','Programación'],['dibujo','Dibujo'],['musica','Música'],['ia','IA generativa'],['modelado','Modelado 3D'],['videojuegos','Videojuegos'],['fotografia','Fotografía'],['cine','Cine']];
+  const hechas = JSON.parse(localStorage.getItem('portfolio_hechas_' + mesId) || '[]');
+  const sug = ORDEN.findIndex(([k]) => !hechas.includes(k));
+  const elegida = prompt(`Exportar ${mesNombre.toUpperCase()} ${anio}: ¿qué disciplina? (de a una, de la más liviana a la más pesada)\n\n` +
+    ORDEN.map(([k, n], j) => `${j + 1}. ${n}${hechas.includes(k) ? '  ✓ ya exportada' : ''}`).join('\n') + '\n\nEscribí el número:', String(sug < 0 ? 1 : sug + 1));
+  const disc = ORDEN[parseInt(elegida, 10) - 1];
+  if (!disc) { box.remove(); return; }
+  const DK = disc[0];
+  eventos.splice(0, eventos.length, ...eventos.filter(e => e.k === DK));
+  if (!eventos.length) { alert('No encontré eventos de ' + disc[1] + ' en este mes.'); box.remove(); return; }
+  box.querySelector('b').textContent = 'Exportar al portfolio · ' + disc[1];
+  const CRUDO = mesId + '-' + DK;
 
   // ---------- clave de GitHub (se guarda solo en este navegador) ----------
   let token = localStorage.getItem('portfolio_gh_token');
@@ -85,10 +97,10 @@
     await gh('');
 
     // ---------- retomar una exportación cortada ----------
-    const CLAVE = 'portfolio_export_' + mesId;
+    const CLAVE = 'portfolio_export_' + CRUDO;
     let guardado = null;
     try { guardado = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
-    if (guardado && !confirm(`Hay una exportación de ${mesNombre} que se cortó (${guardado.partes.length} paquetes ya subidos).\n\nAceptar: seguir desde donde quedó.\nCancelar: empezar de cero.`)) guardado = null;
+    if (guardado && !confirm(`Hay una exportación de ${disc[1]} de ${mesNombre} que se cortó (${guardado.partes.length} paquetes ya subidos).\n\nAceptar: seguir desde donde quedó.\nCancelar: empezar de cero.`)) guardado = null;
 
     // ---------- inventario ----------
     const inv = guardado ? guardado.inv : [];
@@ -205,15 +217,16 @@
     const invB = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: JSON.stringify(inventario), encoding: 'utf-8' }) });
     const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ tree: [...partes, { path: `crudo/${mesId}/inventario.json`, sha: invB.sha }].map(p => ({ path: p.path, mode: '100644', type: 'blob', sha: p.sha })) }) });
     const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Exportación de TUMO 360: ' + mesNombre + ' ' + anio, tree: tree.sha, parents: [] }) });
-    const ref = 'refs/crudo/' + mesId;
+    const ref = 'refs/crudo/' + CRUDO;
     const ex = await fetch(API + '/git/' + ref, { headers: { Authorization: 'Bearer ' + token } });
     if (ex.ok) await gh('/git/' + ref, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: true }) });
     else await gh('/git/refs', { method: 'POST', body: JSON.stringify({ ref, sha: commit.sha }) });
-    await gh('/actions/workflows/mes.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { mes: mesId } }) });
+    await gh('/actions/workflows/mes.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { mes: mesId, disciplina: DK } }) });
 
     localStorage.removeItem(CLAVE);
+    localStorage.setItem('portfolio_hechas_' + mesId, JSON.stringify([...new Set([...hechas, DK])]));
     bar(1);
-    st(`¡Listo! Se subieron ${subidos} archivos de ${mesNombre} ${anio}.`);
+    st(`¡Listo ${disc[1]}! Se subieron ${subidos} archivos. Ya podés tocar el botón para la próxima disciplina.`);
     log('\nAhora el proceso automático arma la vista previa (tarda entre 15 y 40 minutos).\nCuando termine, el link para revisarla aparece en:\ngithub.com/' + REPO + '/actions');
   } catch (err) {
     st('Se cortó: ' + err.message + '. Lo que ya se subió queda guardado: tocá el botón de nuevo para seguir desde ahí.');

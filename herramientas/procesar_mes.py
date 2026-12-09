@@ -214,11 +214,14 @@ for KEY, eventos in por_disc.items():
     resumen.append(f'| {KEY} | {len(alumnos)} | {salteados} | {sin_archivos} |')
 
 # ---------- meses.js ----------
+# el mes lleva todas las disciplinas que ya tienen datos (las exportadas antes también)
 orden = ['modelado','dibujo','cine','videojuegos','ia','musica','fotografia','programacion']
-disciplinas = [k for k in orden if k in disciplinas]
+def tiene(k):
+    d = os.path.join(SITE, 'modelado' if k == 'modelado' else k, 'meses', MES)
+    return os.path.exists(os.path.join(d, 'data.js' if k == 'modelado' else f'data_{k}.js'))
+disciplinas = [k for k in orden if tiene(k)]
 mj = os.path.join(SITE, 'meses.js')
 s = open(mj, encoding='utf-8').read()
-s = re.sub(r"\n  \{id:'" + MES + r"'.*?\]\}\n?", '\n', s, flags=re.S)  # si ya estaba, se reemplaza
 nuevo = f"  {{id:'{MES}',nombre:'{NOMBRE}',anio:{ANIO},\n   disciplinas:{json.dumps(disciplinas)}}}"
 ini = s.index('window.MESES=['); fin = s.index('\n];', ini)
 lista = s[ini + len('window.MESES=['):fin].strip().rstrip(',')
