@@ -93,7 +93,7 @@
       }
     }
     if (r.status === 401) { localStorage.removeItem('portfolio_gh_token'); throw new Error('La clave de GitHub no sirve o venció. Tocá el botón de nuevo y pegá una nueva.'); }
-    if (!r.ok && r.status !== 422) throw new Error('GitHub respondió ' + r.status + ': ' + (await r.text()).slice(0, 200));
+    if (!r.ok) throw new Error('GitHub respondió ' + r.status + ': ' + (await r.text()).slice(0, 200));
     return r.status === 204 ? null : r.json();
   };
   if (!token) {
@@ -238,9 +238,13 @@
     const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ tree: [...partes, { path: `crudo/${mesId}/inventario.json`, sha: invB.sha }].map(p => ({ path: p.path, mode: '100644', type: 'blob', sha: p.sha })) }) });
     const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Exportación de TUMO 360: ' + mesNombre + ' ' + anio, tree: tree.sha, parents: [] }) });
     const ref = 'refs/crudo/' + CRUDO;
-    const ex = await fetch(API + '/git/' + ref, { headers: { Authorization: 'Bearer ' + token } });
+    if (partes.some(p => !p || !p.sha)) throw new Error('faltó subir algún paquete; tocá el botón de nuevo y elegí seguir');
+    const ex = await fetch(API + '/git/ref/' + ref.slice(5), { headers: { Authorization: 'Bearer ' + token } });
     if (ex.ok) await gh('/git/' + ref, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: true }) });
     else await gh('/git/refs', { method: 'POST', body: JSON.stringify({ ref, sha: commit.sha }) });
+    // se confirma que quedó guardado antes de arrancar el proceso
+    const ok = await fetch(API + '/git/ref/' + ref.slice(5), { headers: { Authorization: 'Bearer ' + token } });
+    if (!ok.ok) throw new Error('GitHub no guardó la exportación (' + ok.status + '). Tocá el botón de nuevo y elegí seguir.');
     await gh('/actions/workflows/mes.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { mes: mesId, disciplina: DK } }) });
 
     localStorage.removeItem(CLAVE);
