@@ -5,7 +5,7 @@ window.MESES=[
   {id:'2026-10',nombre:'Octubre',anio:2026,carpeta:'',
    disciplinas:['modelado','dibujo','cine','videojuegos','ia','musica','fotografia','programacion']},
   {id:'2026-11',nombre:'Noviembre',anio:2026,
-   disciplinas:["programacion"]}
+   disciplinas:["dibujo", "programacion"]}
 ];
 (function(){
   var M=window.MESES, q=new URLSearchParams(location.search).get('mes');
