@@ -1,6 +1,7 @@
-# Arma (o completa) la vista previa de un mes con lo que exportó el botón de TUMO 360.
-# El botón se usa de a una disciplina; cada vez se suma a la misma vista previa del mes.
-name: Armar mes nuevo
+# Publica una disciplina de un mes con lo que exportó el botón de TUMO 360.
+# El botón se usa de a una disciplina; cada una aparece en la página apenas termina.
+# Las que todavía no se exportaron muestran el cartel "Próximamente".
+name: Publicar disciplina del mes
 on:
   workflow_dispatch:
     inputs:
@@ -28,9 +29,6 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: Partir de la vista previa del mes, si ya existe
-        run: |
-          if git fetch --depth=1 origin "mes-$MES"; then git checkout -B "mes-$MES" FETCH_HEAD; else git checkout -b "mes-$MES"; fi
       - name: Traer lo exportado de TUMO 360
         run: |
           REF="$MES"; [ -n "$DISC" ] && REF="$MES-$DISC"
@@ -47,18 +45,15 @@ jobs:
           pip install -q pillow
       - name: Achicar archivos y armar los datos
         run: python3 herramientas/procesar_mes.py "/tmp/crudo/crudo/$MES" .
-      - name: Guardar en la rama de vista previa
+      - name: Publicar en la página
         run: |
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "### Vista previa" >> "$GITHUB_STEP_SUMMARY"
-          echo "En unos minutos va a estar en **https://mes-$MES.familydaytumochacarita.pages.dev/?mes=$MES**" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Cuando estén todas las disciplinas y esté todo bien, publicalo con **Actions → Publicar mes → Run workflow** (poniendo $MES)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Publicado: **https://familydaytumochacarita.pages.dev/?mes=$MES** (tarda unos minutos en aparecer)" >> "$GITHUB_STEP_SUMMARY"
           rm resumen.md
           git config user.name "Portfolio TUMO Chacarita"
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -q -m "Trabajos de $MES${DISC:+ ($DISC)} (desde TUMO 360)" || echo "sin cambios"
-          git push origin "mes-$MES"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push origin HEAD:main && break; sleep 10; done
           git push origin --delete "refs/crudo/$REF" || git push origin --delete "crudo-$REF" || true

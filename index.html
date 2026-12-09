@@ -187,11 +187,11 @@ const D=[
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 document.getElementById('months').innerHTML='<span>Mes</span>'+MESES.slice().reverse().map(m=>`<a role="tab" href="${mesURL('index.html',m.id)}" ${m.id===MES.id?'aria-selected="true"':''}>${m.nombre} <small>${m.anio}</small></a>`).join('');
 document.getElementById('grid').innerHTML=D.map((d,i)=>{
-  if(d.href&&MES.disciplinas.indexOf(d.k)<0)d={...d,href:''};
+  const prox=d.href&&MES.disciplinas.indexOf(d.k)<0;
   if(d.href)d={...d,href:mesURL(d.href)};
   const soon=!d.href;
   return `<a class="disc ${d.cls||''} ${soon?'soon':''}" style="--c:${d.c}" href="${d.href||'#'}" ${/^http/.test(d.href||'')?'target="_top"':''} ${soon?'aria-disabled="true" onclick="return false"':''}>
-    <div class="art"><span class="num">${String(i+1).padStart(2,'0')}</span>${soon?'<span class="tag">sin trabajos este mes</span>':''}${I(d.k)}</div>
+    <div class="art"><span class="num">${String(i+1).padStart(2,'0')}</span>${soon||prox?'<span class="tag">próximamente</span>':''}${I(d.k)}</div>
     <div class="txt"><div><h2>${d.n}</h2><small>${d.s}</small></div><span class="go">${ARROW}</span></div></a>`;
 }).join('');
 document.getElementById('mosaic').innerHTML=D.map(d=>`<a href="${d.href}" title="${d.n}"><img src="icons/${d.k}.svg" alt="${d.n}"></a>`).join('');

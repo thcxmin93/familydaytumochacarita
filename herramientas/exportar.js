@@ -227,7 +227,7 @@
     localStorage.setItem('portfolio_hechas_' + mesId, JSON.stringify([...new Set([...hechas, DK])]));
     bar(1);
     st(`¡Listo ${disc[1]}! Se subieron ${subidos} archivos. Ya podés tocar el botón para la próxima disciplina.`);
-    log('\nAhora el proceso automático arma la vista previa (tarda entre 15 y 40 minutos).\nCuando termine, el link para revisarla aparece en:\ngithub.com/' + REPO + '/actions');
+    log('\nAhora GitHub la achica y la publica sola en la página (entre 5 y 30 minutos). Mientras tanto, en esa disciplina se ve el cartel "Próximamente".');
   } catch (err) {
     st('Se cortó: ' + err.message + '. Lo que ya se subió queda guardado: tocá el botón de nuevo para seguir desde ahí.');
   } finally {
