@@ -305,6 +305,11 @@ footer b{font-family:var(--f-display);font-weight:800;color:var(--text);font-siz
 .reel-in{display:flex;flex-direction:column;gap:10px}
 .reel video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:var(--shadow)}
 /* itch.io */
+.gen-code{place-items:end start}
+.gen-code::before{display:none}
+.gen-code .snip{position:absolute;inset:9% 8% auto 8%;margin:0;font:500 4.6cqw/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.78);white-space:pre;overflow:hidden;max-height:62%;text-align:left;
+  -webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+.gen-code b{margin:0 0 8% 8%;font-family:var(--f-display);font-weight:900;letter-spacing:-.02em}
 .gen .gicon{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);width:38%;opacity:.9;color:#fff}
 .gen .gicon svg{width:100%;height:auto}
 .aud .playbtn{align-self:center}
@@ -449,7 +454,11 @@ function wave(seed, n = 34){
   for (let i = 0; i < n; i++){ x = (x*9301 + 49297) % 233280; const h = 18 + (x/233280)*64; out += `<path d="M${i*6+3} ${50-h/2}v${h}" />`; }
   return `<svg class="wave" viewBox="0 0 ${n*6} 100" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round">${out}</svg>`;
 }
-const genCover = a => { const n = firstName(a.name); return `<div class="gen">${KIND.icon ? `<span class="gicon">${KIND.icon}</span>` : wave(hash(a.id))}<b style="font-size:${Math.min(22, 125 / Math.max(n.length, 1)).toFixed(1)}cqw">${esc(n)}</b></div>`; };
+// Programación: si el chico no tiene animación, la tapa muestra un pedacito de su código (no una onda de audio)
+const genCover = a => { const n = firstName(a.name);
+  const cod = (a.items || []).find(x => x.k === 'code');
+  const snip = cod ? cod.code.split('\n').map(l => l.replace(/\t/g, '  ')).filter(l => l.trim()).slice(0, 9).join('\n') : '';
+  return `<div class="gen gen-code"><pre class="snip">${snip ? esc(snip) : '&lt;/&gt;'}</pre><b style="font-size:${Math.min(22, 125 / Math.max(n.length, 1)).toFixed(1)}cqw">${esc(n)}</b></div>`; };
 const coverHTML = (a, cls='') => a.cover ? `<img ${cls} loading="lazy" src="${a.cover}" alt="Trabajo de ${esc(a.name)}">` : genCover(a);
 const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
