@@ -138,8 +138,8 @@
     // solo se bajan los tipos de archivo que se muestran en la página de cada disciplina
     // (por ejemplo, en Videojuegos solo el video: el juego está en itch.io y el .unitypackage no se usa)
     const IMG = 'jpg jpeg png webp gif bmp tif tiff heic', VID = 'mp4 mov m4v webm avi mkv', AUD = 'mp3 wav m4a aac ogg flac aif aiff';
-    const SIRVE = { dibujo: IMG, fotografia: IMG, cine: VID, musica: AUD, videojuegos: VID, ia: IMG + ' ' + VID,
-      programacion: 'gif mp4 mov webm js html css py txt', modelado: IMG + ' obj fbx glb gltf' };
+    const SIRVE = { dibujo: IMG + ' pdf', fotografia: IMG + ' pdf', cine: VID, musica: AUD, videojuegos: VID, ia: IMG + ' ' + VID + ' pdf',
+      programacion: 'gif mp4 mov webm js html css py txt', modelado: IMG + ' pdf obj fbx glb gltf' };
     const sirve = (k, n) => (SIRVE[k] || '').split(' ').includes((n.split('.').pop() || '').toLowerCase());
     const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])))
       .sort((a, b) => (a[0].k === 'cine') - (b[0].k === 'cine'));   // Cine al final: son los más pesados y los que más fallan

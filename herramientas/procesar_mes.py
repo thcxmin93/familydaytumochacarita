@@ -114,6 +114,19 @@ for KEY, eventos in por_disc.items():
                 vistos.add(h)
                 ext = f['name'].lower().rsplit('.', 1)[-1] if '.' in f['name'] else ''
                 os.makedirs(carpeta, exist_ok=True)
+                if ext == 'pdf':
+                    # los PDF (por ejemplo las láminas de Dibujo) se muestran como imágenes, una por página
+                    pre = os.path.join(TMP, f['id'] + '_pag')
+                    subprocess.run(['pdftoppm', '-r', '120', '-jpeg', '-l', '8', p, pre], capture_output=True)
+                    paginas = sorted(x for x in os.listdir(TMP) if x.startswith(f['id'] + '_pag'))
+                    for pg in paginas:
+                        pp = os.path.join(TMP, pg); n = len(items) + len(renders) + 1
+                        if KEY == 'modelado':
+                            img(pp, os.path.join(carpeta, f'{n:02d}.jpg'), 1600, 84); renders.append(rel0 + f'{n:02d}.jpg')
+                        else:
+                            img(pp, os.path.join(carpeta, f'{n:02d}.jpg'), 1800, 82); img(pp, os.path.join(carpeta, f'{n:02d}_t.jpg'), 640, 80)
+                            items.append({'k': 'img', 'src': rel0 + f'{n:02d}.jpg', 'thumb': rel0 + f'{n:02d}_t.jpg'})
+                    continue
                 n = len(items) + len(renders) + 1
                 try:
                     if KEY == 'modelado':
