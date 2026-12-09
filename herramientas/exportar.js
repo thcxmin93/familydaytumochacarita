@@ -141,7 +141,14 @@
     const SIRVE = { dibujo: IMG + ' pdf', fotografia: IMG + ' pdf', cine: VID, musica: AUD, videojuegos: VID, ia: IMG + ' ' + VID + ' pdf',
       programacion: 'gif mp4 mov webm js html css py txt', modelado: IMG + ' pdf obj fbx glb gltf' };
     const sirve = (k, n) => (SIRVE[k] || '').split(' ').includes((n.split('.').pop() || '').toLowerCase());
-    const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])))
+    // Dibujo: si un chico no subió ninguna imagen ni PDF pero sí un archivo de Photoshop (.psd), se baja ese
+    const ext = n => (n.split('.').pop() || '').toLowerCase();
+    const elegir = (e, u) => {
+      const ok = u.files.filter(f => f.id && sirve(e.k, f.name));
+      if (!ok.length && e.k === 'dibujo') return u.files.filter(f => f.id && ext(f.name) === 'psd');
+      return ok;
+    };
+    const todos = inv.flatMap(e => e.users.flatMap(u => elegir(e, u).map(f => [e, u, f])))
       .sort((a, b) => (a[0].k === 'cine') - (b[0].k === 'cine'));   // Cine al final: son los más pesados y los que más fallan
     let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve(), errorSubida = null;
     const partes = guardado ? guardado.partes : [];

@@ -57,6 +57,13 @@ def title_name(n):
 def sin_ext(fn): return re.sub(r'\.[^.]+$', '', fn)
 
 def img(src, dst, maxw, q):
+    if src.lower().endswith('.psd'):
+        # Photoshop: se usa la imagen ya combinada; si Pillow no puede, se prueba con ImageMagick
+        try: Image.open(src).load()
+        except Exception:
+            plano = src + '.png'
+            subprocess.run(['convert', src + '[0]', plano], capture_output=True)
+            if os.path.exists(plano): src = plano
     im = ImageOps.exif_transpose(Image.open(src))
     if im.mode not in ('RGB', 'L'):
         bg = Image.new('RGB', im.size, 'white')
@@ -76,7 +83,7 @@ def video(src, dst, poster=None, audio=True):
             ff('-i', dst, '-frames:v', '1', '-vf', "scale='min(960,iw)':-2", '-q:v', '4', poster)
     return ok
 
-IMG = ('jpg','jpeg','png','webp','gif','bmp','tif','tiff','heic')
+IMG = ('jpg','jpeg','png','webp','gif','bmp','tif','tiff','heic','psd')
 VID = ('mp4','mov','m4v','webm','avi','mkv')
 AUD = ('mp3','wav','m4a','aac','ogg','flac','aif','aiff')
 COD = ('js','html','css','py','txt')
