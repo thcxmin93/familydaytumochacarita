@@ -322,6 +322,7 @@ footer b{font-family:var(--f-display);font-weight:800;color:var(--text);font-siz
 .print .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .abc-note{max-width:1400px;margin:14px auto -6px;padding:0 var(--gut);font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px}
 .abc-note b{font-family:'Comfortaa',var(--f-display);font-size:13px;padding:3px 9px;border-radius:999px;background:var(--lilac);color:#fff}
+.bar2{cursor:pointer;touch-action:none;position:relative}.bar2::before{content:"";position:absolute;inset:-12px 0}
 </style>
 <link rel="stylesheet" href="../skin.css">
 <link rel="stylesheet" href="../theme.css">
@@ -549,7 +550,7 @@ function showItem(i){
     mview.innerHTML = `<div class="aud"><div class="disc-art" id="art">${coverHTML(a)}</div>
       <div class="tname">${esc((it.t || 'tema').replace(/[_]+/g,' '))}</div>
       <div class="player"><button class="pp" id="pp" aria-label="Reproducir">${ICON_PLAY}</button><div class="bar2" id="bar2"><i id="prog"></i></div><time id="tm">0:00</time></div>
-      <audio id="au" src="${it.src}" preload="metadata"></audio></div>`;
+      <audio id="au" src="${it.src}" preload="auto"></audio></div>`;
     audio = document.getElementById('au');
     const pp = document.getElementById('pp'), prog = document.getElementById('prog'), tm = document.getElementById('tm'), art = document.getElementById('art');
     const upd = () => { prog.style.width = (audio.duration ? audio.currentTime/audio.duration*100 : 0) + '%'; tm.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; };
@@ -558,7 +559,13 @@ function showItem(i){
     audio.addEventListener('pause', () => { pp.innerHTML = ICON_PLAY; art.classList.remove('spin'); });
     audio.addEventListener('ended', () => { pp.innerHTML = ICON_PLAY; art.classList.remove('spin'); });
     pp.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
-    document.getElementById('bar2').addEventListener('click', e => { if (!audio.duration) return; const r = e.currentTarget.getBoundingClientRect(); audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; });
+    // adelantar o atrasar: tocar o arrastrar la barra, o usar las flechas del teclado
+    const bar = document.getElementById('bar2');
+    const ir = x => { if (!audio.duration) return; const r = bar.getBoundingClientRect(); audio.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * audio.duration; upd(); };
+    bar.addEventListener('pointerdown', e => { bar.setPointerCapture(e.pointerId); ir(e.clientX); bar.onpointermove = ev => ir(ev.clientX); });
+    bar.addEventListener('pointerup', () => { bar.onpointermove = null; });
+    bar.tabIndex = 0; bar.setAttribute('role', 'slider'); bar.setAttribute('aria-label', 'Adelantar o atrasar');
+    bar.addEventListener('keydown', e => { if (e.key === 'ArrowRight') audio.currentTime += 5; if (e.key === 'ArrowLeft') audio.currentTime -= 5; });
   }
   document.querySelectorAll('#rail button, .items button').forEach((b,j) => b.setAttribute('aria-current', j===ii));
 }
