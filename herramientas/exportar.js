@@ -9,7 +9,7 @@
   if (window.__exportando) return alert('La exportación ya está corriendo en esta pestaña.');
   const REPO = 'thcxmin93/familydaytumochacarita';
   const API = 'https://api.github.com/repos/' + REPO;
-  const PARTE = 40 * 1024 * 1024; // tamaño de cada paquete que se sube
+  let PARTE = 20 * 1024 * 1024; // tamaño de cada paquete que se sube
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const MON = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, Jul:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
   const DISC = { '#747b35':'modelado', '#9f306e':'dibujo', '#f1592b':'cine', '#8dc641':'videojuegos', '#722772':'musica', '#1baebe':'fotografia', '#a2a475':'programacion' };
@@ -67,17 +67,29 @@
   let token = localStorage.getItem('portfolio_gh_token');
   const espera = ms => new Promise(r => setTimeout(r, ms));
   const gh = async (path, opt = {}) => {
-    // si internet o GitHub fallan un momento, se reintenta (hasta ~5 minutos) en vez de cortar todo
+    // Si internet o GitHub fallan un momento, se reintenta (hasta ~15 minutos) en vez de cortar todo.
+    // GitHub a veces frena las subidas grandes seguidas (403/429) o responde 401 de forma pasajera:
+    // en ese caso se espera y se vuelve a probar; solo se pide otra clave si de verdad dejó de servir.
     let r;
     for (let intento = 0; ; intento++) {
       try {
         r = await fetch(API + path, { ...opt, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', ...(opt.headers || {}) } });
-        if ((r.status >= 500 || r.status === 403 || r.status === 429) && intento < 8) throw new Error('GitHub ' + r.status);
+        if (r.status === 401 && intento < 3) {
+          const prueba = await fetch(API, { headers: { Authorization: 'Bearer ' + token } }).catch(() => null);
+          if (!prueba || prueba.status !== 401) throw new Error('GitHub 401 pasajero');
+        }
+        if ((r.status >= 500 || r.status === 403 || r.status === 429) && intento < 12) {
+          const reset = +r.headers.get('x-ratelimit-reset'), ra = +r.headers.get('retry-after');
+          const ms = ra ? ra * 1000 : (reset && r.headers.get('x-ratelimit-remaining') === '0') ? Math.max(5000, reset * 1000 - Date.now()) : 0;
+          if (ms) { log('· GitHub pidió esperar ' + Math.round(ms / 1000) + ' s…'); await espera(Math.min(ms, 15 * 60000)); continue; }
+          throw new Error('GitHub ' + r.status);
+        }
         break;
       } catch (err) {
-        if (intento >= 8) throw err;
-        log('· GitHub no respondió, reintento en ' + Math.min(60, 5 * 2 ** intento) + ' s…');
-        await espera(Math.min(60, 5 * 2 ** intento) * 1000);
+        if (intento >= 12) throw err;
+        const seg = Math.min(90, 5 * 2 ** Math.min(intento, 5));
+        log('· GitHub no respondió (' + (err.message || err) + '), reintento en ' + seg + ' s…');
+        await espera(seg * 1000);
       }
     }
     if (r.status === 401) { localStorage.removeItem('portfolio_gh_token'); throw new Error('La clave de GitHub no sirve o venció. Tocá el botón de nuevo y pegá una nueva.'); }
@@ -153,11 +165,12 @@
     let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve(), errorSubida = null;
     const partes = guardado ? guardado.partes : [];
     if (guardado) {
+      PARTE = guardado.pb || 40 * 1024 * 1024;   // mismo tamaño de paquete que la vez anterior
       // lo que ya quedó entero en los paquetes subidos no se vuelve a bajar
       nParte = partes.length; offset = nParte * PARTE;
       todos.forEach(([e, u, f]) => { if (f.offset !== undefined && f.offset + f.size <= offset) subidos++; else { delete f.offset; delete f.size; } });
     }
-    const guardar = (idx) => { try { localStorage.setItem(CLAVE, JSON.stringify({ inv, partes: partes.slice(0, idx + 1) })); } catch (e) {} };
+    const guardar = (idx) => { try { localStorage.setItem(CLAVE, JSON.stringify({ inv, pb: PARTE, partes: partes.slice(0, idx + 1) })); } catch (e) {} };
     // separa lo bajado en paquetes de 40 MB y los va subiendo a GitHub en segundo plano
     const subir = async (trozo, idx) => {
       const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(trozo); });
