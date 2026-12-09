@@ -131,7 +131,7 @@
     const sirve = (k, n) => (SIRVE[k] || '').split(' ').includes((n.split('.').pop() || '').toLowerCase());
     const todos = inv.flatMap(e => e.users.flatMap(u => u.files.filter(f => f.id && sirve(e.k, f.name)).map(f => [e, u, f])))
       .sort((a, b) => (a[0].k === 'cine') - (b[0].k === 'cine'));   // Cine al final: son los más pesados y los que más fallan
-    let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve();
+    let parte = [], tam = 0, offset = 0, nParte = 0, subidos = 0, cola = Promise.resolve(), errorSubida = null;
     const partes = guardado ? guardado.partes : [];
     if (guardado) {
       // lo que ya quedó entero en los paquetes subidos no se vuelve a bajar
@@ -151,12 +151,13 @@
         const todo = new Blob(parte); const corte = Math.min(PARTE, todo.size);
         const trozo = todo.slice(0, corte), resto = todo.slice(corte), idx = nParte++;
         parte = resto.size ? [resto] : []; tam = resto.size;
-        cola = cola.then(() => subir(trozo, idx));
+        cola = cola.then(() => errorSubida || subir(trozo, idx)).catch(err => { errorSubida = errorSubida || err; });
       }
     };
     i = 0;
     for (const [e, u, f] of todos) {
       i++; st(`Bajando archivos (${i}/${todos.length})…`); bar(0.3 + i / todos.length * 0.65);
+      if (errorSubida) throw errorSubida;   // si GitHub dejó de aceptar los paquetes, se frena enseguida (no al final)
       if (f.offset !== undefined) continue;   // ya estaba subido (exportación retomada)
       let ok = false;
       for (let intento = 1; intento <= 3 && !ok; intento++) {
@@ -186,7 +187,6 @@
         parte.push(b); tam += b.size;
         // la subida a GitHub sigue en segundo plano mientras se baja lo próximo
         if (tam >= PARTE) cortar(false);
-        if (i % 25 === 0) await cola;   // no acumular demasiado en memoria
         ok = true;
       } catch (err) {
         if (err && err.igual) { ok = true; break; }
@@ -194,8 +194,10 @@
         await espera(3000 * intento);
       }
       }
+      if (i % 25 === 0) await cola;   // no acumular demasiado en memoria
     }
     cortar(true); st('Terminando de subir a GitHub…'); await cola;
+    if (errorSubida) throw errorSubida;
 
     // ---------- guardar en GitHub y arrancar el proceso ----------
     st('Guardando en GitHub…'); bar(0.97);
