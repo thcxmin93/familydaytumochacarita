@@ -18,11 +18,11 @@ window.MESES=[
   window.setMes=function(id){var x=M.filter(function(m){return m.id===id})[0];if(!x)return;mes=x;window.MES=x;window.MES_NOMBRE=x.nombre+' '+x.anio;};
   window.mesURL=function(href,id){id=id||mes.id;if(id===porDefecto.id)return href;return href+(href.indexOf('?')<0?'?':'&')+'mes='+id};
   /* carga los datos de la disciplina del mes elegido (se llama mientras se arma la página) */
-  var DISC=(location.pathname.match(/\/(modelado|dibujo|cine|videojuegos|ia|musica|fotografia|programacion)(\.html|\/)/)||[])[1];
+  var DISC=(location.pathname.match(/\/(modelado|dibujo|cine|videojuegos|ia|musica|fotografia|programacion)(\.html|\/|$)/)||[])[1];
   window.PROXIMAMENTE=!!(DISC&&mes.disciplinas.indexOf(DISC)<0);
   window.cargarMes=function(files){
     if(window.PROXIMAMENTE){window.ALUMNOS=[];window.COVERS={};return;}
-    var base=mes.carpeta===''?'':(mes.carpeta||((/modelado\.html/.test(location.pathname)?'modelado/':'')+'meses/'+mes.id+'/'));
+    var base=mes.carpeta===''?'':(mes.carpeta||((/\/modelado(\.html)?$/.test(location.pathname)?'modelado/':'')+'meses/'+mes.id+'/'));
     files.forEach(function(f){document.write('<script src="'+base+f+'"><\/script>')});
   };
   /* cambia los textos "Octubre 2026" por el mes elegido y agrega el selector en la portada */
