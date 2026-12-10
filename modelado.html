@@ -138,6 +138,9 @@ main{padding:60px var(--gut) 100px}
 .vbtn[aria-pressed="true"]{background:var(--lilac);border-color:var(--lilac);color:#fff;font-weight:700}
 .hint{position:absolute;right:18px;bottom:22px;font-family:var(--f-hand);font-size:20px;color:var(--ink);opacity:.7;transform:rotate(-2deg)}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-family:var(--f-hand);font-size:24px;color:var(--ink)}
+.vmsg.con-render{padding:0;place-items:stretch;z-index:3}
+.vmsg .vrender{width:100%;height:100%;object-fit:cover;display:block}
+.vmsg .vnote{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:600 13px var(--f-body);background:rgba(255,255,255,.88);padding:6px 14px;border-radius:999px;white-space:nowrap}
 .side{border-left:1px dashed var(--line);overflow:auto;padding:26px clamp(20px,2.4vw,36px) 30px;display:flex;flex-direction:column;gap:18px;background:var(--bg-2)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .top h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
@@ -544,8 +547,9 @@ window.addEventListener('show-model', e => {
   const a = e.detail, my = ++token; active = true; resize();
   if (model){ scene.remove(model); model.traverse(o => { if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }); model = null; }
   ground.visible = ring.visible = false;
-  if (!a.model){ msg.textContent = 'este estudiante no subió su modelo 3D'; msg.style.display = 'grid'; return; }
-  msg.textContent = 'cargando modelo…'; msg.style.display = 'grid';
+  // sin modelo 3D (todavía): se muestra el primer render grande en lugar del visor
+  if (!a.model){ msg.innerHTML = a.renders && a.renders[0] ? `<img class="vrender" src="${a.renders[0]}" alt=""><span class="vnote">el modelo 3D todavía no está</span>` : 'este estudiante no subió su modelo 3D'; msg.classList.toggle('con-render', !!(a.renders && a.renders[0])); msg.style.display = 'grid'; return; }
+  msg.classList.remove('con-render'); msg.textContent = 'cargando modelo…'; msg.style.display = 'grid';
   const fail = () => { if (my === token) msg.textContent = 'no se pudo cargar el modelo'; };
   getGLB(a).then(buf => loader.parse(buf, '', g => {
     if (my !== token) return;
