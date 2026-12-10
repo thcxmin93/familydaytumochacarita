@@ -34,7 +34,12 @@ def a_disco(f):
     ext = os.path.splitext(f['name'])[1].lower() or ''
     p = os.path.join(TMP, f['id'] + ext)
     if not os.path.exists(p):
-        open(p, 'wb').write(leer(f['offset'], f['size']))
+        if 'zip' in f:   # archivo que sigue dentro del zip bajado de TUMO 360
+            import zipfile
+            with zipfile.ZipFile(f['zip']) as zf, zf.open(f['member']) as src, open(p, 'wb') as dst:
+                shutil.copyfileobj(src, dst, 8 << 20)
+        else:
+            open(p, 'wb').write(leer(f['offset'], f['size']))
     return p
 
 # ---------- utilidades ----------
@@ -78,6 +83,8 @@ def ff(*args):
     return subprocess.run(['ffmpeg', '-v', 'error', '-y', *args]).returncode == 0
 
 def video(src, dst, poster=None, audio=True):
+    if os.environ.get('SEGUIR') == '1' and os.path.exists(dst) and os.path.getsize(dst) > 0 and (not poster or os.path.exists(poster)):
+        return True   # ya comprimido en una corrida anterior
     ok = ff('-i', src, '-vf', "scale='min(1280,iw)':-2,fps=30", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '29',
             '-pix_fmt', 'yuv420p', *(['-c:a', 'aac', '-b:a', '96k'] if audio else ['-an']), '-movflags', '+faststart', dst)
     if ok and poster:
@@ -100,9 +107,10 @@ for KEY, eventos in por_disc.items():
     pagina = '' if KEY == 'modelado' else KEY + '/'
     base_fs = os.path.join(SITE, (KEY + '/') if KEY != 'modelado' else 'modelado/', 'meses', MES)
     pref = ('modelado/' if KEY == 'modelado' else '') + f'meses/{MES}/'
-    shutil.rmtree(base_fs, ignore_errors=True); os.makedirs(base_fs)
+    if os.environ.get('SEGUIR') != '1': shutil.rmtree(base_fs, ignore_errors=True)
+    os.makedirs(base_fs, exist_ok=True)
     alumnos, salteados, sin_archivos = [], 0, 0
-    vistos_video = {}
+    vistos_video = {}; dur_vista = {}
     for e in eventos:
         g, turno = grupo(e['slots'])
         for u in e['users']:
@@ -112,14 +120,17 @@ for KEY, eventos in por_disc.items():
             sid = slug(u['name']); nombre = title_name(u['name'])
             carpeta = os.path.join(base_fs, KEY, sid); rel0 = f'{pref}{KEY}/{sid}/'
             items, renders, modelo, play, vistos, primer_video = [], [], None, None, set(), None
+            h_dur = None
             for f in u['files']:
                 if f.get('type') == 'link' or f.get('url'):
                     if 'itch.io' in f.get('url', ''): play = f['url']
                     continue
-                if 'offset' not in f: continue
+                if 'offset' not in f and 'zip' not in f: continue
                 p = a_disco(f)
                 h = hashlib.md5(open(p, 'rb').read()).hexdigest()
-                if h in vistos: continue
+                if h in vistos:
+                    if f.get('zip'): os.remove(p)
+                    continue
                 vistos.add(h)
                 ext = f['name'].lower().rsplit('.', 1)[-1] if '.' in f['name'] else ''
                 os.makedirs(carpeta, exist_ok=True)
@@ -156,6 +167,18 @@ for KEY, eventos in por_disc.items():
                     elif ext in VID:
                         if KEY == 'cine' and h in vistos_video:   # mismo corto de un grupo: se suma el nombre
                             vistos_video[h]['_nombres'].append(nombre); items = None; break
+                        if KEY == 'cine':
+                            # misma duración en el mismo horario = el mismo corto (otra copia): no se vuelve a comprimir
+                            try:
+                                d0 = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                                                          capture_output=True, text=True).stdout.strip())
+                            except Exception: d0 = None
+                            igual = next((v for (gg, dd), v in dur_vista.items() if gg == g and d0 and abs(dd - d0) < 1.0), None)
+                            if igual:
+                                igual['_nombres'].append(nombre); items = None
+                                if f.get('zip'): os.remove(p)
+                                break
+                        if KEY == 'cine': h_dur = d0
                         if video(p, os.path.join(carpeta, f'{n:02d}.mp4'), os.path.join(carpeta, f'{n:02d}.jpg'), audio=KEY != 'programacion'):
                             it = {'k': 'video', 'src': rel0 + f'{n:02d}.mp4', 't': sin_ext(f['name'])}
                             if os.path.exists(os.path.join(carpeta, f'{n:02d}.jpg')): it['poster'] = rel0 + f'{n:02d}.jpg'
@@ -175,6 +198,7 @@ for KEY, eventos in por_disc.items():
                         items.append({'k': 'img', 'src': rel0 + f'{n:02d}.jpg', 'thumb': rel0 + f'{n:02d}_t.jpg'})
                 except Exception as err:
                     print('no se pudo procesar', u['name'], f['name'], err)
+                if f.get('zip') and os.path.exists(p): os.remove(p)
             if items is None: continue
             if KEY == 'modelado':
                 if not renders: sin_archivos += 1; continue
@@ -196,6 +220,7 @@ for KEY, eventos in por_disc.items():
             alumnos.append(a)
             if KEY == 'cine' and primer_video:
                 a['_nombres'] = [nombre]; vistos_video[primer_video] = a
+                if h_dur: dur_vista[(g, h_dur)] = a
     # ids únicos
     cnt = {}
     for a in alumnos:
