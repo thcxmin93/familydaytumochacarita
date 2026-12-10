@@ -33,6 +33,7 @@ TMP = tempfile.mkdtemp()
 def a_disco(f):
     ext = os.path.splitext(f['name'])[1].lower() or ''
     p = os.path.join(TMP, f['id'] + ext)
+    if 'path' in f: return f['path']   # archivo suelto ya armado en disco
     if not os.path.exists(p):
         if 'zip' in f:   # archivo que sigue dentro del zip bajado de TUMO 360
             import zipfile
@@ -125,7 +126,7 @@ for KEY, eventos in por_disc.items():
                 if f.get('type') == 'link' or f.get('url'):
                     if 'itch.io' in f.get('url', ''): play = f['url']
                     continue
-                if 'offset' not in f and 'zip' not in f: continue
+                if 'offset' not in f and 'zip' not in f and 'path' not in f: continue
                 p = a_disco(f)
                 h = hashlib.md5(open(p, 'rb').read()).hexdigest()
                 if h in vistos:
