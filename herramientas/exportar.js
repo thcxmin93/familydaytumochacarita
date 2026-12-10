@@ -127,7 +127,8 @@
         const status = (tr.dataset.status || '').replace(/^s-/, '');
         users.push({ name: name.trim(), status, uid: tr.dataset.id, subido: tr.dataset.upload === 'uploaded', files: [] });
       }
-      inv.push({ k: e.k, slots: [...e.slots].sort((a, b) => a.localeCompare(b)).join('/'), event: e.id, users });
+      const DIA = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      inv.push({ k: e.k, slots: [...e.slots].sort((a, b) => DIA.indexOf(a.slice(0, 3)) - DIA.indexOf(b.slice(0, 3)) || a.localeCompare(b)).join('/'), event: e.id, users });
     }
 
     // lista de archivos de cada chico (de a uno: TUMO 360 no deja pedir varios a la vez)

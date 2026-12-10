@@ -43,7 +43,9 @@ SLOT = {'Mon 08:30':('Lunes 08:30','mañana'),'Mon 10:30':('Lunes 10:30','mañan
         'Tue 16:00':('Martes 16:00','tarde'),'Tue 18:00':('Martes 18:00','tarde')}
 DIAS = {'Mon':'Lunes','Tue':'Martes','Wed':'Miércoles','Thu':'Jueves','Fri':'Viernes','Sat':'Sábado','Sun':'Domingo'}
 def grupo(slots):
-    first = (slots or '').split('/')[0]
+    # el horario del grupo es el primer día de la semana (Martes y Jueves -> Martes)
+    orden = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    first = sorted((slots or '').split('/'), key=lambda x: (orden.index(x[:3]) if x[:3] in orden else 9, x))[0]
     if first in SLOT: return SLOT[first]
     d, _, h = first.partition(' ')
     return (DIAS.get(d, d) + ' ' + h).strip(), ('tarde' if h >= '13:00' else 'mañana')
